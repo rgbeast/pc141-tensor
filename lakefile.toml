@@ -1,0 +1,296 @@
+name = "pc141Tensor"
+version = "0.1.0"
+defaultTargets = [
+  "SpinGapCausal", "SpinGapCharge", "SpinGapChargeContinuation", "SpinGapCluster",
+  "SpinGapCovariance", "SpinGapCriterion", "SpinGapDynamics", "SpinGapFock", "SpinGapLimits",
+  "SpinGapLocality", "SpinGapMultipoint", "SpinGapNormalization", "SpinGapReconstruction",
+  "SpinGapReeh", "SpinGapShell", "SpinGapSpectral", "SpinGapWard", "SpinGapWightmanPilot",
+  "SpinGapYmSpinTwo", "PC141Core", "PC141Examples", "PC141Free", "PC141Limits", "PC141Probe",
+  "PC141Observations"
+]
+
+[[require]]
+name = "tensorWightman"
+git = "https://github.com/rgbeast/TensorWightman.git"
+rev = "29dc10e95a256338594ace80c7468d945cf5fea1"
+
+[[lean_lib]]
+name = "SpinGapCausal"
+srcDir = "upstream/causal"
+roots = [
+  "CausalBoost", "CausalBoundary", "CausalDamping", "CausalDistribution", "CausalFields",
+  "CausalFubini", "CausalHolomorphic", "CausalKernel", "CausalLinear", "CausalMain",
+  "CausalPosition", "CausalPropagator", "CausalRelations", "CausalSeparation", "CausalTurn",
+  "CausalWedge"
+]
+
+[[lean_lib]]
+name = "SpinGapCharge"
+srcDir = "upstream/charge"
+roots = [
+  "ChargeAffine", "ChargeAxial", "ChargeBoundary", "ChargeCollar", "ChargeDivergence",
+  "ChargeEndpoint", "ChargeIntegral", "ChargeJump", "ChargeKernel", "ChargeLift", "ChargeLocal",
+  "ChargeMomentum", "ChargeOriginal", "ChargePin", "ChargeProducts", "ChargeRim", "ChargeShear",
+  "ChargeSlots", "ChargeSpatial", "ChargeStrip", "ChargeSymbol", "ChargeTime", "ChargeVertical"
+]
+
+[[lean_lib]]
+name = "SpinGapChargeContinuation"
+srcDir = "upstream/charge/continuation"
+roots = [
+  "RimGerms"
+]
+
+[[lean_lib]]
+name = "SpinGapCluster"
+srcDir = "upstream/cluster"
+roots = [
+  "ClustAgreement", "ClustAll", "ClustAtom", "ClustAverage", "ClustBumps", "ClustCompatible",
+  "ClustCriteria", "ClustDensity", "ClustDiagonal", "ClustExchange", "ClustFilter", "ClustFocus",
+  "ClustGeometry", "ClustInput", "ClustMain", "ClustOriginal", "ClustSample", "ClustSystem",
+  "ClustTests", "ClustUniform", "ClustUnique", "ClustWords"
+]
+
+[[lean_lib]]
+name = "SpinGapCovariance"
+srcDir = "upstream/covariance"
+roots = [
+  "CovarianceAction", "CovarianceAdjoint", "CovarianceBlend", "CovarianceBlock",
+  "CovarianceCharge", "CovarianceComponents", "CovarianceFields", "CovarianceJacobian",
+  "CovarianceKernels", "CovarianceLabels", "CovarianceLines", "CovarianceMain",
+  "CovarianceMeasure", "CovariancePairs", "CovariancePhysical", "CovarianceTangent",
+  "CovarianceTest", "CovarianceVertex", "CovarianceWords"
+]
+
+[[lean_lib]]
+name = "SpinGapCriterion"
+srcDir = "upstream/criterion"
+roots = [
+  "CriterionArray", "CriterionBound", "CriterionChecks", "CriterionDetect", "CriterionEdges",
+  "CriterionError", "CriterionGap", "CriterionIndex", "CriterionLimit", "CriterionMain",
+  "CriterionMask", "CriterionPair", "CriterionScore", "CriterionSpin", "CriterionTensor",
+  "CriterionWords"
+]
+
+[[lean_lib]]
+name = "SpinGapDynamics"
+srcDir = "upstream/dynamics"
+roots = [
+  "DynamicsActive", "DynamicsChar", "DynamicsCluster", "DynamicsDecay", "DynamicsEdges",
+  "DynamicsFloor", "DynamicsJoint", "DynamicsMain", "DynamicsMotion", "DynamicsOffset",
+  "DynamicsPhase", "DynamicsSector", "DynamicsSplit", "DynamicsTail", "DynamicsTerms",
+  "DynamicsWord"
+]
+
+[[lean_lib]]
+name = "SpinGapFock"
+srcDir = "upstream/fock"
+roots = [
+  "FockAdjoint", "FockBaire", "FockBracket", "FockContract", "FockEmit", "FockExchange",
+  "FockFields", "FockLabels", "FockLinear", "FockMain", "FockMeasure", "FockMixed",
+  "FockOverlap", "FockPair", "FockPositive", "FockRapid", "FockSlot", "FockSmear", "FockState",
+  "FockTensor", "FockTransfer", "FockTuple", "FockVacuum", "FockVertex", "FockWords"
+]
+
+[[lean_lib]]
+name = "SpinGapLimits"
+srcDir = "upstream/limits"
+roots = [
+  "LimitsAtom", "LimitsAverage", "LimitsBaire", "LimitsBound", "LimitsConnected", "LimitsCut",
+  "LimitsEdges", "LimitsEndpoint", "LimitsFrequent", "LimitsGap", "LimitsInput", "LimitsLabels",
+  "LimitsMain", "LimitsPositive", "LimitsRead", "LimitsRecover", "LimitsScheme", "LimitsSlots",
+  "LimitsSymmetry", "LimitsTests", "LimitsTransfer", "LimitsUpper", "LimitsVacuum", "LimitsWeak"
+]
+
+[[lean_lib]]
+name = "SpinGapLocality"
+srcDir = "upstream/locality"
+roots = [
+  "LocalityAgreement", "LocalityAlgebra", "LocalityBranches", "LocalityCoefficients",
+  "LocalityCommutation", "LocalityExchange", "LocalityLimit", "LocalityLines", "LocalityMain",
+  "LocalityNormal", "LocalityPair", "LocalityPatch", "LocalityPhysical", "LocalityRapid",
+  "LocalitySmear", "LocalitySpike", "LocalityTensor", "LocalityTrace", "LocalityWeigh"
+]
+
+[[lean_lib]]
+name = "SpinGapMultipoint"
+srcDir = "upstream/multipoint"
+roots = [
+  "MultiAbsolute", "MultiApprox", "MultiAverageCurl", "MultiAxes", "MultiBoundary", "MultiBumps",
+  "MultiCable", "MultiCarrier", "MultiCenter", "MultiClassical", "MultiClosed",
+  "MultiCompactStress", "MultiConfig", "MultiConservation", "MultiContinuation",
+  "MultiCorrelation", "MultiCover", "MultiCriterion", "MultiDamping", "MultiDerivative",
+  "MultiDomain", "MultiDouble", "MultiEquation", "MultiExamples", "MultiFactors",
+  "MultiFamilies", "MultiFar", "MultiFlagValue", "MultiFlags", "MultiGeometry",
+  "MultiHypotheses", "MultiIndex", "MultiInserted", "MultiIntegrals", "MultiJet", "MultiLine",
+  "MultiLocal", "MultiMain", "MultiMatch", "MultiMatrix", "MultiMirror", "MultiMotion",
+  "MultiNuclear", "MultiPhase", "MultiPlanes", "MultiPosition", "MultiProbe", "MultiRecenter",
+  "MultiReframe", "MultiRegion", "MultiRim", "MultiRotation", "MultiSeam", "MultiShift",
+  "MultiSigned", "MultiSmear", "MultiSources", "MultiSpatial", "MultiSpectralFilter",
+  "MultiStageI", "MultiState", "MultiSteps", "MultiSymbol", "MultiTemporal", "MultiTilt",
+  "MultiTimeCurl", "MultiUnderIntegral", "MultiUnion", "MultiVacuumProduct", "MultiWard",
+  "MultiWeak", "MultiWord"
+]
+
+[[lean_lib]]
+name = "SpinGapNormalization"
+srcDir = "upstream/normalization"
+roots = [
+  "NormalizationAllowed", "NormalizationAttained", "NormalizationCharge", "NormalizationChart",
+  "NormalizationDelta", "NormalizationDiagonal", "NormalizationError", "NormalizationExpand",
+  "NormalizationLaw", "NormalizationLocal", "NormalizationMain", "NormalizationMomentum",
+  "NormalizationOperator", "NormalizationOptimal", "NormalizationPatch", "NormalizationProfile",
+  "NormalizationSlice", "NormalizationSpace", "NormalizationSum", "NormalizationTable",
+  "NormalizationTheory", "NormalizationVacuum", "NormalizationWeak"
+]
+
+[[lean_lib]]
+name = "SpinGapReconstruction"
+srcDir = "upstream/reconstruction"
+roots = [
+  "ReconAction", "ReconAgreement", "ReconCanonical", "ReconDomain", "ReconEdges", "ReconExcited",
+  "ReconFields", "ReconFrame", "ReconGap", "ReconGram", "ReconHilbert", "ReconMotion",
+  "ReconOriginal", "ReconSpectrum", "ReconStress", "ReconSystem", "ReconTranslation",
+  "ReconTransport", "ReconUnique", "ReconWords"
+]
+
+[[lean_lib]]
+name = "SpinGapReeh"
+srcDir = "upstream/reeh"
+roots = [
+  "ReehBaire", "ReehCharge", "ReehCriterion", "ReehCyclic", "ReehDecay", "ReehDetect",
+  "ReehEquation", "ReehExterior", "ReehFour", "ReehGap", "ReehHalf", "ReehLaplace", "ReehMain",
+  "ReehMotion", "ReehOne", "ReehOriginal", "ReehPatch", "ReehPeak", "ReehPieces", "ReehRegion",
+  "ReehResidual", "ReehResponse", "ReehSample", "ReehSeparate", "ReehSeries", "ReehSlide",
+  "ReehSpectrum", "ReehTensor", "ReehTests", "ReehTrace", "ReehVector", "ReehWaveTest",
+  "ReehWindow"
+]
+
+[[lean_lib]]
+name = "SpinGapShell"
+srcDir = "upstream/shell"
+roots = [
+  "ShellBound", "ShellCenter", "ShellContinuum", "ShellEdge", "ShellEquations", "ShellForms",
+  "ShellGram", "ShellGrowth", "ShellJoint", "ShellKlein", "ShellLaw", "ShellMain",
+  "ShellMeasure", "ShellOptimal", "ShellPoint", "ShellProbe", "ShellRapid", "ShellResponse",
+  "ShellSlots", "ShellSpin", "ShellSurface"
+]
+
+[[lean_lib]]
+name = "SpinGapSpectral"
+srcDir = "upstream/spectral"
+roots = [
+  "LawAverage", "LawBochner", "LawBounds", "LawCluster", "LawComplex", "LawContent", "LawCut",
+  "LawCyclic", "LawData", "LawEdges", "LawFourier", "LawFunctional", "LawGap", "LawJoint",
+  "LawLayers", "LawMixed", "LawPositive", "LawProbe", "LawRegularize", "LawRepresent",
+  "LawRestricted", "LawSpectrum", "LawSum", "LawSupport", "LawTests", "LawTotal", "LawTransform",
+  "LawWave", "LawWindow"
+]
+
+[[lean_lib]]
+name = "SpinGapWard"
+srcDir = "upstream/ward"
+roots = [
+  "WardAverage", "WardCompact", "WardContinuous", "WardCylinder", "WardExterior", "WardForm",
+  "WardGeometry", "WardHeat", "WardIndependent", "WardIntegral", "WardJump", "WardLabels",
+  "WardMatrix", "WardOneTest", "WardOrder", "WardPair", "WardPhysical", "WardPoint",
+  "WardPoints", "WardPrimitive", "WardResult", "WardRim", "WardSeparated", "WardSlice",
+  "WardSuperpose", "WardTensor", "WardTest", "WardUniform", "WardVacuum"
+]
+
+[[lean_lib]]
+name = "SpinGapWightmanPilot"
+srcDir = "upstream/wightman-pilot"
+roots = [
+  "PilotAdapter", "PilotAdjoint", "PilotAgreement", "PilotAtlas", "PilotBilinear", "PilotBoost",
+  "PilotBoundary", "PilotBridge", "PilotCharts", "PilotCommon", "PilotCommutator",
+  "PilotComplete", "PilotConventions", "PilotCovariant", "PilotCriterion", "PilotCurlAxes",
+  "PilotCurve", "PilotCut", "PilotCyclic", "PilotDCurl", "PilotDPair", "PilotDensity",
+  "PilotDirectional", "PilotElementary", "PilotEuclidean", "PilotExchange", "PilotExtension",
+  "PilotFactor", "PilotFamily", "PilotFields", "PilotFilter", "PilotFourier", "PilotFull",
+  "PilotGaps", "PilotGenerator", "PilotGlobal", "PilotGram", "PilotGramWords", "PilotGrowth",
+  "PilotInvariant", "PilotJoint", "PilotKernel", "PilotKernelSeries", "PilotLabels",
+  "PilotLaplacian", "PilotLast", "PilotLeading", "PilotLieDerivative", "PilotLieFlow",
+  "PilotLieForm", "PilotLieGeometry", "PilotLieWeak", "PilotLocality", "PilotMassContract",
+  "PilotMassDiagonal", "PilotMassFixed", "PilotMassLaw", "PilotMassLinear", "PilotMassMeasure",
+  "PilotMatch", "PilotModulation", "PilotMultiplier", "PilotNullIntegral", "PilotNullProjection",
+  "PilotNullResult", "PilotNullTensor", "PilotOne", "PilotOrdered", "PilotOrderedRotation",
+  "PilotPanel", "PilotPoincare", "PilotPolarization", "PilotProducts", "PilotProjection",
+  "PilotRapidity", "PilotRealBoost", "PilotRealLines", "PilotRealTest", "PilotReflect",
+  "PilotRotation", "PilotSeam", "PilotSeries", "PilotShell", "PilotShift", "PilotSignal",
+  "PilotSpacetime", "PilotSpectral", "PilotSpinProbe", "PilotStress", "PilotStressVector",
+  "PilotSuffix", "PilotSupport", "PilotTensor", "PilotTensorTest", "PilotTube", "PilotTwoPoint",
+  "PilotVector", "PilotWResult", "PilotWedge", "PilotWightman", "PilotWordBoost", "PilotWords",
+  "PilotZeroGap"
+]
+
+[[lean_lib]]
+name = "SpinGapYmSpinTwo"
+srcDir = "upstream/ym-spin-two"
+roots = [
+  "AngularIdentity", "Aperture", "BoostSpectrum", "BoxProbe", "BoxStability", "Channels",
+  "Components", "ConeWords", "Continuation", "Covariance", "Cutoff", "DampedHolomorphy",
+  "Detector", "Diagonal", "DoubleReflection", "Edge", "Energy", "Exchange", "FixedShear", "Flux",
+  "FourierUniqueness", "Hamiltonian", "HeatEdge", "Helicity", "Insertion", "Intervals",
+  "KallenLehmann", "Local", "LocalCriterion", "LocalWard", "Moment", "MomentumWords", "Operator",
+  "Optimal", "OscillatoryTests", "Packet", "Pairing", "PlanarShear", "PointDifference",
+  "PositionError", "PositionRate", "Profile", "Rate", "RealCharge", "Reduction", "Regular",
+  "Residual", "Resolvent", "Rotation", "ScalarPair", "Schwartz", "SchwartzIntegral", "Shear",
+  "ShearSupport", "Shells", "Slab", "Smooth", "SpatialProbe", "Spectrum", "SpinGap",
+  "SpinMeasure", "Support", "Surface", "Taylor", "Theorem1", "Total", "Translations",
+  "TubeTotal", "TwoPositions", "Universal", "Vacuum", "Ward", "WardCutoff", "Waves",
+  "WeakCauchy", "Windows"
+]
+
+[[lean_lib]]
+name = "PC141Core"
+srcDir = "."
+roots = [
+  "PC141Boost", "PC141Compare", "PC141Edges", "PC141Finite", "PC141Gap", "PC141Limits",
+  "PC141LowOrders", "PC141Operators", "PC141Stress", "PC141Tensor", "PC141Words"
+]
+
+[[lean_lib]]
+name = "PC141Examples"
+srcDir = "examples"
+roots = [
+  "PC141Interior"
+]
+
+[[lean_lib]]
+name = "PC141Free"
+srcDir = "free"
+roots = [
+  "PC141Free", "PC141FreeFinite", "PC141FreeLabels", "PC141FreeStress"
+]
+
+[[lean_lib]]
+name = "PC141Limits"
+srcDir = "limits"
+roots = [
+  "PC141Closure", "PC141Endpoint", "PC141Experiments", "PC141Scalar"
+]
+
+[[lean_lib]]
+name = "PC141Probe"
+srcDir = "probe"
+roots = [
+  "PC141SharpTrials", "PC141TwoPoint", "StressRows"
+]
+
+[[lean_lib]]
+name = "PC141Observations"
+srcDir = "observations"
+roots = [
+  "PC141Counterexamples",
+  "PC141EnergyRay",
+  "PC141JointTests",
+  "PC141LocalTests",
+  "PC141MassMatching",
+  "PC141ScalarSubsystem",
+  "PC141Shear",
+  "PC141SingleTest",
+  "PC141SpinCut",
+  "PC141Stability",
+  "PC141Ward",
+]

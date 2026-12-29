@@ -1,0 +1,155 @@
+\clearpage
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+\subsection{Dependency boundary}
+
+The application uses Lean 4.35.0~\cite{lean},
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib~\src{56a005855ea1}}~\cite{mathlib}
+and the public \TW{} release~\cite{tw}. The annotated tag
+\src{v1.0.0} resolves to
+\begin{center}
+\href{https://github.com/rgbeast/TensorWightman/tree/29dc10e95a256338594ace80c7468d945cf5fea1}{\src{29dc10e95a256338594ace80c7468d945cf5fea1}}.
+\end{center}
+The Lake configuration, manifest and verification pin use the full
+commit. The checker also validates the library input digest and its
+declared package revisions. There is no dependency on an adjacent
+development checkout. The optional comparisons to archived versions
+and to the scalar project are outside the proof dependency.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Module group} & \textbf{Count}\\
+\midrule
+Pinned tensor library, including its root & 299\\
+Earlier proof layers of the application & 587\\
+Component interface, limits, free model and tests & 23\\
+Additional observation and stability results & 11\\
+\midrule
+Joint kernel replay & 920\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The files \src{PC141Tensor.lean} and \src{PC141LowOrders.lean}
+give the main criterion and the low-order version, respectively.
+In the code the argument of
+\lean{PC141Tensor}{Gap} is the \emph{input cut} \(\delta\).
+Both the physical lower bound and the mass radius are \(\delta/2\).
+The formal predicate \lean{PC141Closure}{Certified} includes the
+Wightman axioms, the positive parameter, the low-order formulation
+of the local laws and the spin test. The theorem
+\lean{PC141Closure}{Certified.gap} applies it to any representing
+model. The theorem \lean{PC141SingleTest}{expose} quantifies over
+the diagnostic before quantifying over the hierarchy.
+
+\subsection{What the check certifies}
+
+The combined driver compiles the projects in dependency order.
+Its kernel replay starts with the external dependencies, reads all
+parts of the project objects including private proof bodies and
+checks the safe declarations. Repeated declarations must agree in
+their kernel data. The check rejects project axioms, unfinished proofs
+and uses of excluded unsafe or partial declarations by safe proofs.
+It traces the dependencies of types and values through the imported
+environment. The permitted axioms are \src{propext},
+\src{Classical.choice} and \src{Quot.sound}.
+The replay uses the Lean kernel. It is not an independent
+implementation of that kernel.
+
+The application checks include 163 named endpoints in the original
+component interface and 119 axiom reports for the additional results.
+Twelve dependency checks in the latter group trace, among others,
+the shear formula, local tests and limit arguments. The driver also
+retains the earlier proof contracts and checks the direct forwarding
+of shared results to their library implementations. A dependency
+check inspects selected proof paths. It cannot determine whether a
+definition captures a physical assumption in the intended theory.
+
+With the dependencies prepared by Lake, the following commands
+from the application root reproduce the joint check and compare
+the imported modules with the Lake graph.
+\begin{quote}\small\ttfamily
+python3 -B verify.py --lake-deps --match\\
+python3 -B verification/lake\_graph.py --lake-deps --contract
+\end{quote}
+The accompanying README describes the alternative using a prepared
+Lean and Mathlib installation. The numerical summaries and input
+digests are in \src{verification/combined-checks.txt}. The separate
+observation report is \src{verification/observation-checks.txt}.
+
+\Needspace{13\baselineskip}
+\subsection{Reading the verification record}
+
+The joint run replayed \numberSafe{} safe declarations, including
+\numberTheorems{} theorems. The \numberExcluded{} excluded declarations
+do not occur in the dependency closure of the safe declarations.
+The counts include auxiliary declarations and the library.
+They do not count independent physical assertions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Additional checks} & \textbf{Count}\\
+\midrule
+Axiom reports from earlier layers & 944\\
+Axiom reports from the component and example consumers & 72\\
+Heat and translation reports & 9\\
+Observation reports & 119\\
+Definitional equalities at the library interface & 73\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The input digests identify the precise sources and verifier files.
+The library and application have separate SHA-256 digests. Each
+file contributes its relative name, byte count and contents.
+The paper build compares the sources with the stored report before
+typesetting the following values.
+
+\begin{quote}\small\raggedright
+\textbf{TensorWightman}\\
+\tensorDigest\\[4pt]
+\textbf{PC-141 application}\\
+\applicationDigest\\[4pt]
+\textbf{Joint report}\\
+\src{baf3cd6f7ce9bf721c48b429506d49719c52a094328a25817c45b42941295e14}
+\end{quote}
+
+To check the mass convention, start with
+\lean{PC141SpinCut}{from_spin}. Follow
+\lean{PC141SpinCut}{cut_equivalence} to the open interval
+\((0,\delta)\), and check the two projections in
+\lean{PC141Tensor}{Gap}. For the charge sign compare
+\lean{PC141SpinCut}{ward_sign} with Lemma~\ref{lem:ward} and
+\eqref{eq:flux}. For the one-function test compare the coefficients
+of~\eqref{eq:symmetric} and~\eqref{eq:vv} with
+\lean{PC141Shear}{shearTest} and the proof of
+\lean{PC141Shear}{shear_formula}.
+
+\lead{Comparison with the earlier port}
+A separate audit compares the 610 common application modules with
+the Lean 4.35.0 port before sharing proofs with TensorWightman.
+It reproduced the eight tables in the \src{audit} directory.
+The comparison checked 6,340 retained signatures and 1,636 definition
+values after the recorded renamings, using definitional equality
+where necessary. All 23 earlier consumers were unchanged. The
+11 observation modules are additional results. Their proofs enter
+the joint replay and have no earlier counterpart in that comparison.
+
+\lead{Scope of the formal claim}
+The code checks the distributional implication, both edges, the
+positive-mass scalar witness, the selection and truncation examples,
+and the indicated observation theorems. The text supplies ordinary
+mathematical proofs and sometimes different presentations of the
+same estimates. Equation~\eqref{eq:observed-rate} is an elementary
+application of the sparse criterion in the text. In particular the free multiplet argument in
+Proposition~\ref{prop:finite} and the two appendices are paper
+proofs. The replay includes Lemma~\ref{lem:match}. It does not verify the prose, bibliography,
+priority statements or a construction of Yang--Mills theory.
+
+\lead{Acknowledgment}
+OpenAI Codex assisted with the mathematical development, Lean proofs,
+checks, literature review and preparation of the manuscript.

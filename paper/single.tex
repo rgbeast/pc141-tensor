@@ -1,0 +1,183 @@
+\Needspace{8\baselineskip}
+\section{A single linear functional through order four}\label{sec:single}
+
+For a prescribed \(\delta\) one can test the entire open mass window
+at once. The local equations can also be reduced to prescribed tests.
+We first treat these two reductions separately. All tests in this
+section are Minkowski smearings or their Fourier transforms.
+
+\subsection{From a vacuum norm to arbitrary spectators}
+
+For a finite word polynomial \(R=\sum c_i l_i\) put
+\begin{equation}\label{eq:square}
+     N_D(R)=\sum_{i,j}\bar c_i c_j W(l_i^* l_j).
+\end{equation}
+On admissible data this is \(\norm{R\Om}^2\). When the smearing
+supports are compact, \(N_D(R)=0\) implies that the insertion of \(R\)
+vanishes between arbitrary spectator words. Indeed choose an open
+region spacelike to all these supports. Its polynomial vectors are
+dense by local cyclicity~\cite{rs,tw}. Locality gives
+\(R A\Om=A R\Om=0\) for every such local polynomial \(A\).
+For any domain vector \(v\) this gives \(\ip{R^*v}{A\Om}=0\),
+so \(R^*v=0\) by density, and then \(R=0\) on the invariant domain
+by duality. This use of the adjoint avoids assuming continuity of
+an unbounded operator on the Hilbert space.
+
+In~\eqref{eq:equations} the residuals have degree one. In the
+commutator residual the two quadratic words and one linear word
+have coefficients \(i,-i,-1\), using the test \(-\partial_0\psi\)
+in the last word. Their squares in~\eqref{eq:square} use only
+orders \(2,3,4\), including disconnected terms. Thus the local
+hypotheses with all spectator words are equivalent on the Wightman
+class to these low-order equalities with the original quantifiers
+on the tests. One can fix the following tests even more tightly.
+
+\formal{\tw{OperatorIdentity}{polynomial_separating},
+\lean{PC141LowOrders}{wardSigns}, \lean{PC141LowOrders}{low_orders_iff},
+\lean{PC141Finite}{LowOrders.transfer}.}
+
+\subsection{One common compact smearing for the local checks}
+
+Choose \(a>0\), a real compact smooth time test \(\alpha\) of integral
+one supported in \((-a,a)\), and a real smooth compact spatial cutoff
+\(b=1\) on the closed Euclidean ball of radius \(9a\).
+Set \(Q_a=T_{00}(\alpha\otimes b)\) and
+\(O_a=\{(t,x): |t|<a,\ |x|<a\}\).
+Choose a compact real smooth nonnegative \(f\) supported in \(O_a\)
+with integral one and real strictly positive Fourier transform
+at every real momentum. Such a test exists. Start with nonnegative
+unit bumps whose supports shrink to zero, take their autocorrelations,
+and sum with strictly positive coefficients decreasing sufficiently
+rapidly for convergence in every smooth seminorm. All supports fit in
+one compact subset of \(O_a\). The transforms are squared moduli
+tending to one at each fixed momentum. Normalize the sum by its integral.
+
+\begin{proposition}[Fixed local tests]\label{prop:fixed}
+For the choices just made define
+\begin{align*}
+  R_{ij}&=T_{ij}(f)-T_{ji}(f),&
+  D_j&=\sum_i\eta^{ii}T_{ij}(\partial_i f),\\
+  L_B&=i[Q_a,\Phi_B(f)]-\Phi_B(-\partial_0 f)
+                &&(B\in I).
+\end{align*}
+On the Wightman class, \(\Law(D)\) is equivalent to the vanishing of
+\(N_D\) on every displayed residual. There is no finiteness condition
+on \(I\) for this equivalence.
+\end{proposition}
+
+\begin{proof}
+For the forward implication first move the original charge
+identity to each point of \(O_a\) by translation. Shrink the original
+time smearing if necessary. The change of plateau and of time
+smearing in Section~\ref{sec:charge} replaces that translated charge
+by \(Q_a\) on a neighborhood of the point. Indeed, the new spatial
+rim is at least \(8a\) away from the point and the time difference
+is less than \(2a\). A finite partition of unity on \(\supp f\) gives
+the claimed identity for \(f\).
+
+The reverse implication requires propagation from one test. For a residual applied to the vacuum write \(A(g)\)
+for the vector obtained by varying the test \(g\). This is a continuous
+linear vector-valued distribution. For the symmetry and divergence
+defects \(A(\tau_x g)=U(x)A(g)\). Consequently
+\begin{equation}\label{eq:slide}
+ \widehat f(P) A(g)=\int f(x)U(x)A(g)\,\dd x
+          =A(f*g)=A(g*f)=\int g(x)U(x)A(f)\,\dd x .
+\end{equation}
+Strict positivity of \(\widehat f\) implies injectivity by spectral
+calculus. A bounded inverse is unnecessary. Thus \(A(f)=0\) implies
+\(A(g)=0\) on all compact tests. The spectator argument proves the
+stress equations first.
+
+For the charge defect a fixed \(Q_a\) is not translation invariant.
+For \(g\) supported in \(O_a\) and a translation \(x\in O_a\),
+translate both the generator and the charge. Both charges have time support in
+\((-2a,2a)\) and a spatial plateau on the closed Euclidean ball
+of radius \(8a\). The translated field support lies in \(O_{2a}\).
+Thus a point in the exterior rim is at spatial distance at least
+\(6a\) from the field, with time difference less than \(4a\).
+Conservation and
+locality as in Section~\ref{sec:charge} allow replacement by \(Q_a\)
+inside the commutator. This proves the local sliding identity needed
+in both integrals of~\eqref{eq:slide}. It suffices to take \(g\)
+supported in this neighborhood. Injectivity and the spectator argument
+give~\eqref{eq:charge} for every component.
+\end{proof}
+
+\formal{\tw{ReehSchlieder}{wave_test}, \tw{ReehSchlieder}{one_local},
+\lean{ReehWindow}{Fits}, \lean{ReehSlide}{slides},
+\lean{ReehFour}{charge_iff}, \lean{ReehCriterion}{exact_criterion},
+\lean{PC141Ward}{fixed_iff}, \lean{PC141LocalTests}{spot_iff}.}
+
+\subsection{One joint shear test and the combined criterion}
+
+Fix \(\delta>0\). Choose a real Schwartz weight \(\rho_\delta\)
+strictly positive on \(B_\delta\) and zero outside it. For example,
+multiply a Gaussian by
+\(\theta(p^2)\theta(\delta^2-p^2)\), where
+\(\theta(x)=e^{-1/x}\) for \(x>0\) and zero otherwise.
+The closed support may meet the boundary. This test need not itself
+belong to \(C_c^\infty(B_\delta)\). By positivity of the finite
+spectral measure and~\eqref{eq:onepair},
+\begin{equation}\label{eq:Z}
+ Z_\delta(D)=W_{uu}(\mathcal A\rho_\delta)
+          =\int\rho_\delta(p)\,\dd\nu(p)\ge0,\qquad
+ Z_\delta(D)=0\ \Longleftrightarrow\ \cut_\delta(D).
+\end{equation}
+The equality follows by Fourier inversion and Fubini, since the
+Fourier kernel is integrable and the orbit coefficient bounded.
+The test \( \mathcal A\rho_\delta\in\Sch_2\) is independent of \(D\).
+No local equation enters~\eqref{eq:Z}. Strict positivity in the
+interior detects even singular positive mass laws and allows an
+atom exactly at the endpoint.
+
+\begin{theorem}[One linear functional]\label{thm:linear}
+For finitely many species and each prescribed \(\delta>0\) there
+exists a continuous complex-linear functional \(\mathcal L_\delta\)
+on the space of families of joint distributions, using only orders
+two through four, such that for every admissible \(D\)
+\begin{gather}
+  \mathcal L_\delta(D)\in[0,\infty),\qquad
+  \mathcal L_\delta(D)=0\ \Longleftrightarrow\
+                    \mathsf{Certified}_\delta(D).\label{eq:linear}
+\end{gather}
+In particular zero gives the gap of Theorem~\ref{thm:main} in every
+realization.
+\end{theorem}
+
+\begin{proof}
+Use fixed tests as above and set
+\begin{equation}\label{eq:functional}
+ \mathcal L_\delta(D)=Z_\delta(D)+
+   \sum_{i,j}N_D(R_{ij})+\sum_j N_D(D_j)+\sum_{B\in I}N_D(L_B).
+\end{equation}
+In~\eqref{eq:square} all words and coefficients are fixed in advance.
+Thus even the squared norms are linear in the hierarchy. The expression
+is a finite linear combination of evaluations on fixed joint tests,
+continuous already for pointwise convergence on those tests.
+Each term is nonnegative on the stated class.
+Proposition~\ref{prop:fixed} and~\eqref{eq:Z} give the equivalence.
+\end{proof}
+
+\formal{\lean{CriterionMask}{exists_mask}, \lean{CriterionSpin}{threshold_complex},
+\lean{PC141SingleTest}{one}, \lean{PC141LocalTests}{size},
+\lean{PC141SingleTest}{diagnostic}, \lean{PC141SingleTest}{positive},
+\lean{PC141SingleTest}{linear_iff}, \lean{PC141SingleTest}{expose}.}
+
+If \(N=\sum_{s\in S}4^{r(s)}\), the local list has \(16+4+N\)
+slots, retaining redundant ordered pairs. Direct expansion uses at most
+\(16\cdot4+4\cdot16+9N+1=129+9N\) scalar evaluations including
+the joint shear test. The slot count is formal. The expanded count is
+an elementary upper estimate before reuse, with no claim of minimality.
+The formula combines the earlier fixed-smearing and positive-weight
+constructions with the one-component reduction. It requires an
+admissible hierarchy. The gap alone does not normalize a proposed
+tensor. Even a small positive reading cannot be replaced by an exact
+zero merely by continuity.
+
+For an arbitrary label set one may instead retain each local value
+and the shear function~\eqref{eq:row}. If one certified hierarchy and
+a second admissible one agree on these observations, the second is
+certified at the same cut. This uses Proposition~\ref{prop:fixed}
+and Theorem~\ref{thm:row}, and avoids any sum over an infinite family.
+
+\formal{\lean{PC141LocalTests}{value_iff}, \lean{PC141JointTests}{transfer}.}

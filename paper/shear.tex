@@ -1,0 +1,157 @@
+\Needspace{8\baselineskip}
+\section{Determination by one shear autocorrelation}\label{sec:shear}
+
+The proof of the gap used correlators of unbounded order.
+We now ask what data determine its hypotheses \emph{among} admissible
+hierarchies. Fix an arbitrary nonempty open window
+\(V\subset\{x\in\R^4:x^0>0\}\) of Euclidean events and any
+\(a\in V\cap\Q^4\). With the first event reflected and adjointed,
+keep the complex function
+\begin{equation}\label{eq:row}
+     R_D(p)=S_D\big(\Theta(u,a),(u,p)\big),
+                         \qquad p\in V\cap\Q^4,\qquad u=T_{12}.
+\end{equation}
+Here \(S_D\) is the ordered section, with no derivatives.
+Both indices are spatial. The separation in time is \(a^0+p^0\).
+The observation therefore has one fixed insertion and a variable
+spatial displacement as well as a variable time.
+
+\begin{theorem}[One shear function]\label{thm:row}
+For admissible hierarchies on the same labels, equality
+of~\eqref{eq:row} determines the full probe measure \(\nu\), hence
+its mass support \(\supp(\lambda_*\nu)\) and every cut. This assertion requires only a distinguished rank-two species.
+If both hierarchies separately satisfy the local laws, they have the
+same excitation status. In the excited case their physical edges
+\(m_1,m_2\) satisfy
+\begin{equation}\label{eq:factor}
+      m_1/2\le m_2\le2m_1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(W_{ij}(F)\) for the ordered two-point distribution on a joint
+test \(F\) for \(i,j\in\{u,v\}\), \(v=T_{02}\). Equality of the shear
+readings gives equality of \(W_{uu}\). Indeed, translation invariance
+removes the first event. The remaining differences vary over an open
+set. Rational nodes are dense and the ordered values are continuous.
+By the spectrum condition these are restrictions of a holomorphic
+function of the difference to a totally real open patch of the tube.
+Uniqueness and the tempered boundary value recover \(W_{uu}\).
+This is the \((1,1)\) case of fixed-insertion determination~\cite{tw}.
+
+For comparison, one can keep three ordered functions with labels
+\(uu,uv,vv\), with an anchor for each left label in its own
+window. They determine the three ordered distributions by the
+same argument. Adjoint reversal gives the fourth. This suffices for
+the probe. To discard two more functions, the following two identities
+are needed.
+
+\lead{Opposite boosts}
+Use a boost along axis 1 sending \(u\) to \(cu+sv\) with
+\(c=5/4\), \(s=\pm3/4\). It fixes the second index.
+If \(B_s\) denotes the inverse simultaneous test action, covariance
+gives
+\[
+ W_{uu}(B_s F)=c^2W_{uu}(F)+cs(W_{uv}+W_{vu})(F)+s^2W_{vv}(F).
+\]
+Thus with \(Y_\pm(F)=W_{uu}(B_{\pm3/4}F)\),
+\begin{align}
+ W_{uv}+W_{vu}&=\tfrac8{15}(Y_+-Y_-),\label{eq:symmetric}\\
+ W_{vv}&=\tfrac89(Y_++Y_-)-\tfrac{25}9 W_{uu}.\label{eq:vv}
+\end{align}
+The boosts act on recovered Minkowski tests. This step does not
+require extra Euclidean observations in boosted frames. It leaves
+\(W_{uv}-W_{vu}\) undetermined by this calculation.
+
+\lead{Interchanging the pulses}
+Let \(w_i=\Phi_i(h)\Om\) for the common heat test and let \(P_a\)
+denote a covariant translation generator. Its action on \(w_i\)
+multiplies by \(p_a\). On the invariant packet domain these generators
+are symmetric, commute with one another and commute with translations.
+Consequently
+\begin{equation}\label{eq:swap}
+ \ip{P_a w_i}{U(x)P_b w_j}=
+ \ip{w_i}{U(x)P_aP_b w_j}=
+ \ip{P_b w_i}{U(x)P_a w_j}.
+\end{equation}
+The identity keeps the ordered labels fixed. It uses no exchange of
+fields at timelike separation.
+
+For a momentum test \(g\in\Sch_1\) write \(F_{ab}(g)\in\Sch_2\)
+for the packet formed by integrating the corresponding pulse product
+\(\bar f_a\otimes\tau_x f_b\) against the Fourier kernel testing \(g\)
+in the spectral convention of Definition~\ref{def:cut}.
+The translation seminorms grow at most polynomially, so this is a
+joint Schwartz test. All its ingredients are independent of the
+hierarchy. Use~\eqref{eq:swap} on the term with labels \(v,u\).
+The four terms of the spectral pairing become
+\begin{equation}\label{eq:onepair}
+ \widehat c(g)=W_{uu}(F_{00})-(W_{uv}+W_{vu})(F_{01})+W_{vv}(F_{11})
+             =W_{uu}(\mathcal A g),
+\end{equation}
+where \(F_{ab}=F_{ab}(g)\) and
+\begin{align*}
+ \mathcal A g={}&F_{00}
+     -\tfrac8{15}(B_{3/4}-B_{-3/4})F_{01}\\
+     &+\tfrac89(B_{3/4}+B_{-3/4})F_{11}-\tfrac{25}9F_{11}.
+\end{align*}
+This uses exactly the combinations recovered
+in~\eqref{eq:symmetric}--\eqref{eq:vv}. It gives the same spectral
+pairing on all tests, hence equality of finite Borel measures by
+uniqueness. The formal determination theorem states the resulting
+equality of mass supports and equivalence of cuts. Its proof uses
+the equality of the pairings directly.
+
+Under the local laws a hierarchy is excited exactly when some positive
+cut fails, by Theorem~\ref{thm:edges} and its vacuum-only alternative.
+In the excited case both physical edges lie in
+\([\Dtwo/2,\Dtwo]\) for the same \(\Dtwo\). This proves~\eqref{eq:factor}.
+\end{proof}
+
+\formal{\tw{FixedInsertion}{pinned_injective}, \lean{StressRows}{transfer},
+\lean{PC141Shear}{mixed_diagonal}, \lean{PC141Shear}{symmetrized},
+\lean{PC141Shear}{longitudinal}, \lean{PC141Shear}{exchange_pulses},
+\lean{PC141Shear}{shearTest}, \lean{PC141Shear}{shear_formula},
+\lean{PC141Shear}{determination}, \lean{PC141JointTests}{compare}.}
+
+\subsection{Different restrictions on the data}
+
+At zero spatial displacement, Stage~I~\cite[Corollary 12]{stage}
+considers two connected autocorrelations at time \(t+2\),
+\[
+       B(t)=G_{12,12}(t+2,\mathbf0),\qquad
+       C(t)=G_{00,00}(t+2,\mathbf0).
+\]
+The angular average cancels the scalar part in \(15B-C\). The
+corresponding Lean implication assumes a shell disintegration, a
+realization of the shear marginal and the two shell readings.
+Those additional hypotheses are explicit in that implication.
+We do not deduce them here for a general hierarchy. Equation~\eqref{eq:row}
+uses a four-dimensional window, while Corollary~\ref{cor:axis} uses
+derivatives and arbitrarily large separations. None of these claims
+that a single undifferentiated time-axis value determines the gap.
+
+\formal{\lean{Theorem1}{one_point}, \lean{PointDifference}{pure_eq}.}
+
+A second useful comparison keeps the reflected Gram entries with
+left and right block lengths
+\[
+                 (0,0),\quad(0,1),\quad(1,1),\quad(1,2),\quad(2,2)
+\]
+for all component lists on the corresponding rational windows.
+The total orders are \(0,1,2,3,4\). In each case the ordered
+differences range over an open set after removing the common
+translation. The same analytic determination argument recovers
+all joint distributions through order four. Section~\ref{sec:single}
+shows why this transfers the local laws from one completion as well.
+It gives~\eqref{eq:factor} without postulating those laws again in
+the other completion. For data through order four of the sharp free
+example there is more information. The scalar one-field coefficient
+gives \(m\le M_0\) in every completion,
+since every interval \((0,b)\) with \(b>M_0\) has positive weight
+in this coefficient. The transferred cut at \(2M_0\) supplies the
+opposite inequality. In this special case the physical edges agree.
+
+\formal{\lean{PC141Finite}{fourth_order_gap}, \lean{PC141Finite}{degree_two_gap},
+\lean{PC141Compare}{degree_two_compare}, \lean{PC141FreeFinite}{energy_ceiling},
+\lean{PC141FreeFinite}{low_saturation}.}

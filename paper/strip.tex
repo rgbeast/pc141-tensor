@@ -1,0 +1,40 @@
+% A schematic of the two maximum-modulus comparisons, in intrinsic PDF vectors.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth,font=\footnotesize]
+\definecolor{warm}{HTML}{A34722}
+\fill[teal!6] (-2.8,-1.57) rectangle (2.8,1.57);
+\fill[teal!13] (-2.3,0) rectangle (2.3,1.31);
+\fill[warm!9] (-1,-1) rectangle (1,1);
+\draw[quiet,densely dashed] (-2.8,1.57)--(2.8,1.57) (-2.8,-1.57)--(2.8,-1.57);
+\draw[quiet!65,->] (-2.9,0)--(2.95,0) node[right,quiet] {\(x\)};
+\draw[quiet!65,->] (0,-1.85)--(0,1.95) node[above,quiet] {\(y\)};
+\draw[teal,line width=.95pt] (-2.3,0) rectangle (2.3,1.31);
+\draw[teal,dashed,line width=.8pt] (-2.3,0)--(-2.3,-1.31)--(2.3,-1.31)--(2.3,0);
+\draw[warm,line width=1.1pt] (-1,-1) rectangle (1,1);
+\node[anchor=south east,teal] at (-2.32,0) {\(-X\)};
+\node[anchor=south west,teal] at (2.32,0) {\(X\)};
+\node[anchor=west,teal] at (2.33,1.24) {\(u\)};
+\node[anchor=south,quiet] at (1.92,1.57) {\(h=\pi/2\)};
+\node[anchor=north,quiet] at (2,-1.57) {\(-h\)};
+\node[anchor=south west,warm] at (-.92,.48) {\(W_0\)};
+\node[teal] at (1.65,.68) {\(V\)};
+\fill[ink] (0,0) circle(1.5pt);
+\node[anchor=north west,ink] at (0,0) {\(0\)};
+\draw[->,ink,thick] (3.65,0)--(5.65,0) node[midway,above] {\(q=\delta\sinh z\)};
+\begin{scope}[shift={(8.1,0)}]
+\fill[teal!6] (-1.94,-1.75) rectangle (1.94,1.75);
+\draw[quiet!65,->] (-2,0)--(2.1,0) node[right,quiet] {\(\Rea q\)};
+\draw[quiet!65,->] (0,-1.86)--(0,1.94) node[above,quiet] {\(\impart q\)};
+\draw[warm,line width=1.7pt] (0,.85)--(0,1.75) (0,-.85)--(0,-1.75);
+\fill[warm] (0,.85) circle(1.8pt) node[right] {\(i\delta\)};
+\fill[warm] (0,-.85) circle(1.8pt) node[right] {\(-i\delta\)};
+\fill[ink] (0,0) circle(1.5pt) node[below right] {\(0\)};
+\node[teal] at (-1.16,.62) {\(\mathcal D_\delta\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The upper rectangle and its reflection lie inside the strip.
+The second comparison uses the inner unit square. Only compact
+subsets of the slit plane on the right occur. The width \(X\) is
+schematic.}\label{fig:strip}
+\end{figure}

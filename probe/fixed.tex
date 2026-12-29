@@ -1,0 +1,167 @@
+% Companion to the tensor Wightman application and TensorWightman v1.0.0.
+% Build twice with XeLaTeX using build.sh. No shell escape is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont[Scale=.79]{DejaVu Sans Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{xcolor,tabularx,booktabs,array,fancyhdr}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{quiet}{HTML}{475C6C}
+\definecolor{teal}{HTML}{006760}
+\definecolor{sea}{HTML}{E6F3F0}
+\definecolor{bluegrey}{HTML}{EFF3F6}
+\definecolor{line}{HTML}{B4C8CF}
+\definecolor{orange}{HTML}{90451B}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Fixing an insertion in reflected Wightman data},
+ pdfauthor={Grigory I. Rubtsov},
+ pdfsubject={A supplement on finite orders and the spin-two threshold},
+ pdfkeywords={Wightman axioms, Lean, tensor fields, reflection positivity, spectral gap, PC-141}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\ruler}{{\color{line}\hrule height .45pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}TENSOR WIGHTMAN\quad\color{quiet}SUPPLEMENT}
+\fancyhead[R]{\sffamily\small\color{quiet}December 2026}
+\newcommand{\leanversion}{Lean 4.35.0}
+\fancyfoot[L]{\sffamily\small\color{quiet}Grigory I. Rubtsov\quad\color{teal}/\quad\color{quiet}Local research draft\quad\color{teal}/\quad\color{quiet}\leanversion}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\quad\color{quiet}/\quad 3}
+\renewcommand{\headrule}{\vspace{1mm}\ruler}
+\renewcommand{\footrule}{\ruler\vspace{2mm}}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#3}{p#1}%
+{\sffamily\bfseries\color{teal}\fontsize{10}{12}\selectfont #1\quad/\quad #2\par}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont #3\par}\vspace{2mm}}
+\newcommand{\head}[1]{\par\addvspace{2.4mm}{\sffamily\bfseries\color{ink}\fontsize{13.5}{16}\selectfont #1\par}\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\boxnote}[2]{\par\addvspace{2mm}\begingroup\setlength{\fboxsep}{3.5mm}%
+\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\raggedright\fontsize{11.3}{14.6}\selectfont #2\end{minipage}}\par\endgroup\addvspace{1mm}}
+\newcommand{\seePage}[1]{\hyperlink{page.#1}{page~#1}}
+\newcommand{\seeTheorem}[1]{\hyperlink{thm.#1}{Theorem~S#1}}
+\newcommand{\statement}[1]{\hypertarget{thm.#1}{\tagline{Theorem S#1.}}}
+\newcommand{\lean}[1]{\par\vfill\ruler\smallskip
+{\color{quiet}\sffamily\fontsize{10}{13}\selectfont\textbf{\color{teal}Lean}\quad #1\par}}
+\makeatletter
+\renewcommand{\@biblabel}[1]{\textsf{\color{teal}\bfseries [#1]}}
+\makeatother
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathbf i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\graph}{\operatorname{graph}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\PC}{\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-141}{Physics Commons PC-141}}
+\begin{document}
+\raggedright\raggedbottom\color{ink}\fontsize{11.6}{15}\selectfont
+\pdfbookmark[1]{Fixing an insertion in reflected Wightman data}{opening}
+{\sffamily\bfseries\color{teal}\fontsize{10}{12}\selectfont 01\quad/\quad UNIQUENESS\par}
+\vspace{1.4mm}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont
+Fixing an insertion in reflected\\Wightman data\par}
+\vspace{2mm}
+{\sffamily\fontsize{12}{15}\selectfont Grigory I. Rubtsov\quad
+\href{https://orcid.org/0000-0002-6106-2673}{ORCID 0000-0002-6106-2673}\par}
+{\color{quiet}\sffamily\small Institute for Nuclear Research of the Russian Academy of Sciences\par}
+\vspace{2mm}\ruler\smallskip
+
+How much of an open set of Euclidean measurements is needed to recover a real-time distribution? The tensor reconstruction theorem~\cite{main} uses two open windows, one for each block of insertions. Common translation invariance allows one whole event to be fixed. For the stress two-point test this leaves functions of a single variable event.
+
+\head{The reflected configuration}
+Let \(V\) and \(W\) be nonempty open windows of \(n\) and \(m\) events in the strict positive-time chambers. The event times within each block are increasing. Write \(\theta(t,\mathbf x)=(-t,\mathbf x)\). Given \(u\in V\) and \(v\in W\), use the joined configuration
+\[
+ J(u,v)=(\theta u_n,\ldots,\theta u_1,v_1,\ldots,v_m).
+\]
+For a joint functional \(T\), let \(E_T(u,v)\) be its ordered Euclidean Laplace value at \(J(u,v)\), using the anchored increments of~\cite{main}. For fixed component labels the two Wick factors in the reflection entry are known and nonzero. They can be removed before applying the theorem.
+
+\boxnote{sea}{\statement{1}\quad Suppose \(T,U\) are tempered joint functionals of order \(n+m\) with common translation invariance and forward suffix spectrum. Let \(n\ge1\), \(m\ge0\). Fix \(x\in V\) and \(1\le k\le n\). If \(E_T(u,v)=E_U(u,v)\) whenever \(u_k=x_k\) and all remaining events in the two windows have rational coordinates, then \(T=U\). The fixed point itself can have real coordinates.}
+
+\head{Recovering an open neighborhood}
+Continuity first gives equality for all configurations of the slice \(u_k=x_k\) inside the windows. Fix \(y\in W\). For arbitrary \((u,v)\) close to \((x,y)\), put
+\[
+ b=u_k-x_k,\qquad u'=u-b,\qquad v'=v-\theta b .
+\]
+Subtract \(b\) from each left event and \(\theta b\) from each right event. The new pair remains in the windows and \(u'_k=x_k\). Reflection gives \(J(u',v')=J(u,v)-\theta b\), a common shift. Thus the anchored increments are unchanged. Equality now holds on an open set of absolute event coordinates because \(J\) is a homeomorphism. The anchored uniqueness result of~\cite{main} recovers \(T=U\).
+
+\lean{\src{FixedInsertion.lean}, statements \src{JointVacuum.pinned_injective} and \src{pinned_limit}. The general proof imports only the standalone library. The case \(m=0\) is included.}
+
+\pg{02}{FINITE ORDERS}{Convergence with a fixed event}
+Let \(D\) be a hierarchy of joint tempered distributions for Hermitian bosonic tensor components in \(3+1\) dimensions. All ordered component tuples are used. Each species has a prescribed finite rank. Write \(E_D(s,t)\) for the reflected entry with its tensor phases at the rational samples \(s,t\).
+
+\head{Which entries are retained?}
+Choose one rational reference configuration in the open window of each component tuple. At every total order \(l\) keep the balanced degrees
+\[
+ (n,m)=\bigl(\lfloor l/2\rfloor,\lceil l/2\rceil\bigr).
+\]
+When \(n>0\), require the first event in the left block to equal the first event in its reference configuration. All remaining events vary over the rational choices in the windows. If the left block is empty there is no extra restriction. For example, at orders zero through four the rule gives
+
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Total order & Block sizes & Left block & Right block\\
+\midrule
+0 & \((0,0)\) & empty & empty\\
+1 & \((0,1)\) & empty & one variable event\\
+2 & \((1,1)\) & one fixed event & one variable event\\
+3 & \((1,2)\) & one fixed event & two variable events\\
+4 & \((2,2)\) & one fixed and one variable event & two variable events\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxnote{sea}{\statement{2}\quad Let \((D_j)\) satisfy the truncated laws through order \(2d\). Weak convergence on every joint Schwartz test through that order is equivalent to convergence of all the retained entries through \(2d\) together with
+\[
+ \sup_j \operatorname{Re} D_j(w^*w)<\infty
+ \qquad\text{for each word \(w\) of degree at most \(d\)}.
+\]
+Here the word is made from single-event smearings. The bound can depend on the word.}
+
+\head{Why diagonal bounds suffice}
+The finite laws include normalization, covariance, locality, the spectrum condition and positivity of all packet matrices through degree \(d\). Cauchy--Schwarz on this form gives bounds on every product through \(2d\). They supply tempered ultralimits. The limits inherit the finite laws, and the retained entries identify the limit of each tuple by \seeTheorem{1}. For an empty left block use the original two-window theorem. This uniqueness gives convergence of the sequence. Conversely, the samples are fixed smeared tests up to phases, and convergent sequences have bounded diagonals.
+
+No common mass gap, clustering or countability of the species is needed. The conclusion determines the stated orders. Extending arbitrary truncated data to a full theory is a separate problem.
+
+\lean{\src{FixedOrders.lean}, statements \src{fixed_determine}, \src{weak_of_fixed}, \src{FixedLimits.recover} and \src{fixed_balanced_iff}. The first three allow other cuts covering the same orders.}
+
+\pg{03}{PC-141 APPLICATION}{Three functions for the spin threshold}
+In the frame of \PC, put \(u=T_{12}\) and \(v=T_{02}\). Choose one rational node \(a_u\) in the one-field window of \(u\) and one \(a_v\) for \(v\). For each displayed pair use the rational right events \(p\) in the window of the indicated right component. Retain
+\[
+ E_D((u,a_u),(u,p)),\qquad E_D((u,a_u),(v,p)),\qquad E_D((v,a_v),(v,p)).
+\]
+Each expression is a function on a dense set of events. One can reduce even this list to a single function using two boosts. See Section 8 of the accompanying paper.
+
+\boxnote{sea}{\statement{3}\quad Wightman systems on the same labels that agree on these three functions have the same spin-two threshold test at every positive cut \(\delta\). If the target fails the test, then for each fixed pair of one-field diagonal envelopes there are finitely many retained readings and a positive tolerance that separate it from all Wightman systems obeying the envelopes and passing the test.}
+
+\head{The order of the argument matters}
+First recover all two-point tests for the three ordered pairs \(uu,uv,vv\) using \seeTheorem{1}. Now both events can vary. Hermiticity of the reflection matrix recovers the \(vu\) entries by transposition and conjugation. Transposing a single fixed row at the start would only give one column.
+
+For approximation fix bounds \(C_i(f)\) on \(\operatorname{Re}D((i,f)^*(i,f))\) for \(i=u,v\) and all smearings \(f\). Cauchy--Schwarz gives uniform product bounds for these four combinations. If every finite request could be matched arbitrarily closely, the resulting net would converge on the retained rows. The convergence argument from \seePage{2} applies to each retained pair. Hermiticity recovers the last pair and the threshold passes to the target, a contradiction. A third of the separating distance allows perturbations of the target readings. The proof gives no computational bound on the number of observations or the tolerance.
+
+\head{Sharpness and the physical gap}
+For the normalized stress tensor of a free scalar of mass \(m>0\), the scalar trials with these readings are feasible exactly for \(0<\delta\le2m\). They still impose all the distribution laws, a common envelope and a cluster schedule. To infer a physical gap of at least \(\delta/2\), the represented target also needs stress symmetry, conservation and the normalized local translation commutator. With the five groups on \seePage{2} one transfers those laws and, in the free example, recovers the exact physical edge \(m\). Constructing the Yang--Mills theory and proving its positive threshold remain open.
+
+\begingroup
+\renewcommand{\refname}{\sffamily\fontsize{12.5}{15}\selectfont Reference}
+\fontsize{10.8}{13.5}\selectfont
+\begin{thebibliography}{1}
+\bibitem{main}
+G.~I. Rubtsov, \href{https://github.com/rgbeast/TensorWightman/releases/download/v1.0.0/paper.pdf}{\emph{Tensor Wightman reconstruction and determination from reflected data in Lean}}, TensorWightman v1.0.0 (2026).
+\end{thebibliography}
+\endgroup
+\lean{\src{StressRows.lean}, statements \src{full_limit}, \src{robust_separation}, \src{gap_of_trials}, \src{Free.row_rational} and \src{Free.fixed_saturation}. Lake pins \href{https://github.com/rgbeast/TensorWightman/tree/29dc10e95a256338594ace80c7468d945cf5fea1}{TensorWightman \src{29dc10e95a25}}. See \src{verification/combined-checks.txt} for the joint Lean replay. OpenAI Codex assisted with the formalization and preparation of this supplement.}
+\end{document}

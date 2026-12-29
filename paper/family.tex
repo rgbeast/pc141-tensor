@@ -1,0 +1,198 @@
+\clearpage
+\appendix
+\section{An interval of gaps for identical finite data}\label{sec:family}
+
+This appendix and Appendix~\ref{sec:count} give paper proofs.
+The distinction between a general joint test and one with bounded
+time support matters for Theorem~\ref{thm:linear}. We make it
+precise within the free multiplets of Proposition~\ref{prop:finite}.
+
+\begin{theorem}[Finite observations in bounded time]\label{thm:family}
+Fix \(0<M<a<b\). For the scalar \(\Phi\) and the total tensor \(T\),
+prescribe any finite list of ordinary or connected readings at
+arbitrary orders, chosen among the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Values and finite derivatives at separated Euclidean events.
+\item Euclidean functions integrated off the diagonals against joint
+Schwartz tests vanishing to all orders at every pair collision.
+\item Wightman distributions on joint Schwartz tests with compact
+support in the time variables. No spatial support condition is imposed.
+\end{enumerate}
+For every sufficiently large \(N\) there is a family with \(N\)
+distinct scalar masses in each model on which the list is exactly
+constant. The lightest mass \(m\) ranges over \([0,M]\). The remaining
+masses lie in \((a,b)\) and can be chosen continuously in \(m\).
+The local laws hold and the physical and spin edges are \(m,2m\).
+\end{theorem}
+
+After joint smearing, disconnected products need not factor into
+numbers determined by the individual blocks. We replace the additive
+argument of Lemma~\ref{lem:match} by a polynomial one.
+
+\subsection{A lemma on empirical measures}
+
+Let \(F\) on finite atomic probabilities \(\omega\) on \([0,b]\)
+have finitely many real coordinates, each a finite sum of expressions
+\begin{equation}\label{eq:poly}
+       \int K(s_1,\ldots,s_p)\,\dd\omega(s_1)\cdots\dd\omega(s_p).
+\end{equation}
+Suppose \(K\) is continuous on the closed cube and real analytic
+on its interior. Require \(\partial_j K\) to exist and be continuous
+where \(0<s_j<b\), including when other slots vanish.
+
+\begin{lemma}\label{lem:poly}
+For all sufficiently large \(N\) there are continuous, strictly ordered
+heavy masses \(s_1(m)<\cdots<s_{N-1}(m)\) in \((a,b)\) such that
+\begin{equation}\label{eq:empirical}
+       F\left(N^{-1}\delta_m+N^{-1}\sum_{j=1}^{N-1}\delta_{s_j(m)}\right)
+                  \quad\text{is constant for }m\in[0,M].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend the polynomial to signed atomic measures. Write
+\(g_\omega(t)=DF_\omega[\delta_t]\), the sum obtained by inserting
+\(t\) into one slot at a time in~\eqref{eq:poly}. Define
+\[
+ V_\omega=\spanof\{g_\omega(s)-g_\omega(t):s,t\in[0,b]\},
+ \qquad r=\max_\omega\dim V_\omega ,
+\]
+taking the maximum over finite atomic probabilities of all sizes.
+It exists since the output dimension is finite. Moving an interior
+atom \(t\) of weight \(w\) gives the column \(w g'_\omega(t)\) in
+\(V_\omega\), by taking differences and using closedness. The chain
+rule counts every occurrence of the atom. If \(r=0\), differentiating
+on the segment between any two probabilities gives constancy.
+
+\lead{Finding independent heavy variations}
+For \(r>0\) choose a nonzero minor of \(r\) difference columns
+at a maximizing probability. Keep the weights fixed. Move all
+boundary arguments into \((0,b)\) by continuity. The determinant
+is now analytic jointly in the atom locations and the arguments
+of the columns. By uniqueness it cannot vanish on the open box
+where all these variables lie in \((a,b)\). Thus some maximizing
+probability has only heavy atoms.
+
+For this probability the \(g'_\omega(t)\) with \(a<t<b\) span
+\(V_\omega\). Indeed a linear functional annihilating them makes
+\(g_\omega\) constant after composition on that interval, hence on
+\([0,b]\) by analyticity and continuity. Choose \(r\) independent
+columns at distinct locations outside the finite support. Put small
+positive weights at these locations and rescale the old weights.
+Independence persists. Write the resulting measure as
+\(\sum_{j=1}^l w_j\delta_{c_j}\), with these new locations first.
+
+\lead{Achieving equal weights}
+For \(z\in\R^r\) put \(z_j=0\) for \(j>r\) and define
+\(G(z)=F(\sum_jw_j\delta_{c_j+z_j})\).
+Some projection \(P\) onto \(r\) coordinates makes \(A=D(PG)(0)\)
+invertible. Choose a closed ball of radius \(R>0\) centered at zero
+so small that the moving centers stay in mutually disjoint compact
+subintervals of \((a,b)\) and
+\(\|1-A^{-1}D(PG)(z)\|<1/4\) throughout the ball.
+For large \(N\) take positive integers \(n_j\) of sum \(N-1\)
+with \(n_j/N\to w_j\). Choose distinct ordered offsets \(e_{ji}\)
+within each group, of absolute value at most \(1/N\). Put
+\[
+ G_N(z,m)=F\left(\frac{\delta_m}N+
+       \frac1N\sum_{j=1}^l\sum_{i=1}^{n_j}
+                          \delta_{c_j+z_j+e_{ji}}\right).
+\]
+Uniformly on the ball times \([0,M]\), \(G_N\to G\) and
+\(D_zG_N\to DG\). Indeed terms using the light atom have total
+weight at most \(p/N\) in a kernel of degree \(p\), and only heavy
+slots are differentiated. The remaining sums converge by grouping
+the finitely many lists of group indices and using uniform continuity
+of the kernels and their heavy partial derivatives.
+
+\lead{Recovering every output coordinate}
+The map
+\[
+           z\longmapsto z-A^{-1}\big(PG_N(z,m)-PG(0)\big)
+\]
+has Lipschitz constant at most \(1/2\) and maps zero to a point of
+norm less than \(R/2\), uniformly for large \(N\). Its unique fixed
+point \(z_N(m)\) is interior and varies continuously by uniform
+contraction. The projected \(z\)-derivative is invertible, so the
+implicit function theorem gives differentiability on \((0,M)\).
+There the full derivative in \((z,m)\) has rank at most \(r\)
+by the definition of \(V_\omega\). Its projection already has rank
+\(r\), so \(P\) is injective on the image of the derivative.
+Differentiating \(PG_N(z_N(m),m)=PG(0)\) proves constancy of
+the full vector on the interior. Continuity includes both endpoints.
+Ordering the groups gives~\eqref{eq:empirical}.
+\end{proof}
+
+\subsection{Application to joint distributions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Fix a moment and partition its insertions into \(p\) blocks.
+Write \(K_{B_j}(s_j)\) for the connected function of one species
+of mass \(s_j\) on the block \(B_j\).
+Apply the prescribed joint reading to their product on the disjoint
+sets of variables and use the real and imaginary parts as separate
+kernels \(K\). If the moment has \(q\) scalar entries, this partition
+contributes \(N^{p-q/2}\) times~\eqref{eq:poly} at the empirical
+probability of the masses. The choices of species for distinct
+blocks are independent and allow repetitions. A connected reading
+uses only the one-block partition. We impose constancy separately
+on each partition, so the powers of \(N\) cause no problem.
+
+\lead{Euclidean estimates}
+The heat integral in Proposition~\ref{prop:finite} gives the bound
+\(C_j|x|^{-2-j}\) for each derivative of order \(j\) of the
+propagator, uniformly for \(\Rea(s^2)\ge0\), by scaling the heat
+variable by \(|x|^2\). Let \(d\) be the least pair distance capped
+at one, or one for a single insertion. A flat Schwartz test is bounded
+by \(C_{L,k} d^L(1+|x|)^{-k}\) for every \(L,k\). Taylor expansion
+at a nearest collision proves this when \(d<1\).
+Take \(L\) larger than the total singular power in the Wick product
+and \(k\) larger than the configuration dimension. This gives uniform
+integrable domination, including when masses vanish. At separated
+points the same derivative bound suffices directly. No contact terms
+are sampled.
+
+\lead{Real-time estimates}
+Orient each contraction from the earlier to the later slot in the
+operator list, regardless of the time coordinates. Normal ordering
+excludes contractions inside a single vertex. For momentum \(p_e\)
+on a line with mass \(s_e\) put \(E_e=\sqrt{|p_e|^2+s_e^2}\),
+using the principal root. For bounded masses with \(\Rea(s_e^2)\ge0\)
+we have \(\Rea E_e\ge|p_e|\) and \(|\impart E_e|\le |s_e|\).
+Let \(P_j\) denote the outgoing minus incoming four-momentum at
+vertex \(j\). Every line crosses a cut between two consecutive slots
+and all crossing energies have the same sign, giving
+\[
+ \sum_e |p_e|\le\sum_{i=1}^{n-1}\Rea\sum_{j\le i}P_j^0
+                 \le(n-1)\sum_j|\Rea P_j^0| .
+\]
+By compact time support the joint Fourier transform is entire in
+the energies. Integration by parts gives rapid decrease in the real
+frequency variables on each bounded strip of imaginary energies.
+After absorbing the polynomial derivative factors, each graph
+integral is therefore dominated, for arbitrarily large \(k\), by
+a constant times
+\[
+          \int (1+\textstyle\sum_e |p_e|)^{-k}
+                              \prod_e\frac{\dd^3 p_e}{|p_e|}.
+\]
+This is finite for large \(k\). The estimate also justifies removing
+momentum cutoffs from the Wick expansion.
+
+In both cases dominated convergence gives continuity on the closed
+mass cube. In every positive slot take a small complex neighborhood
+with \(\Rea(s^2)>0\). Holomorphic integration there and Cauchy's
+formula give joint real analyticity in the interior and continuous
+positive-slot derivatives even at zero values of the other slots.
+Apply Lemma~\ref{lem:poly}. The argument in
+Proposition~\ref{prop:finite} verifies cyclicity, the local laws and
+the two edges at each parameter value.
+\end{proof}
+
+In particular, fix \(0<\delta\le2M\). All members of a matching
+family have the local laws, but only those with \(m\ge\delta/2\)
+are certified. Hence no finite collection of the bounded-time
+readings in Theorem~\ref{thm:family} can implement the universal
+decision in~\eqref{eq:linear}, even with exact arithmetic. This
+does not apply to an arbitrary joint Schwartz pairing, as the
+null-shell example in Section~\ref{sec:matching} shows.

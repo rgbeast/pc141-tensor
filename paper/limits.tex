@@ -1,0 +1,323 @@
+\Needspace{8\baselineskip}
+\section{Limits, selections and finite rejection}\label{sec:limits}
+
+There are three logically different uses of convergence. A target may
+already be known to be Wightman. It may be given only as a weak limit.
+Or one may have to construct a candidate limit. We specify the estimates
+in each case. Weak convergence through \(n\) means convergence on every
+joint Schwartz test of every tuple through order \(n\). All families
+have the same labels and distinguished species. Along a proper filter
+\(\mathcal U\), a property holds \emph{frequently} if it meets every
+member of \(\mathcal U\). For a sequence this means arbitrarily late.
+Different frequent conditions need not hold together.
+
+\subsection{A prescribed target}
+
+For \(\delta>0\) consider the interior-cut condition
+\begin{equation}\label{eq:interior}
+    \text{for every }0<b<\delta,\quad
+         \mathsf{Certified}_b(D_i)\text{ holds frequently}.
+\end{equation}
+Each witness here is a full admissible hierarchy. No condition is
+placed on the unused indices beyond the stated convergence.
+
+\begin{theorem}[Endpoint stability]\label{thm:endpoint}
+Assume~\eqref{eq:interior}. Either of the following hypotheses gives
+\(\mathsf{Certified}_\delta(D)\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(D\) is Wightman and \(D_i\to D\) weakly through order four.
+\item \(D_i\to D\) weakly at all orders as tempered families.
+\end{enumerate}
+In particular the limiting gap is at least \(\delta/2\) whenever
+the target is excited. No common positive floor on the entire
+approximating family is assumed.
+\end{theorem}
+
+\begin{proof}
+In (i), fix \(b\) and restrict to the frequent set certified there.
+This is a proper finer filter and the same convergence persists.
+The fixed local tests of Proposition~\ref{prop:fixed} pass to the
+limit slot by slot, including for infinitely many species.
+The spin test passes at order two, either on each compact momentum
+test or by~\eqref{eq:Z}. Every compact subset of \(B_\delta\)
+lies in some \(B_b\) with \(b<\delta\). This proves the endpoint
+claim including a possible atom at \(\delta\).
+
+In (ii), first select the indices certified at \(b_0=\delta/2\).
+There the physical lower bound is \(\delta/4\). Conditions (W1)--(W5)
+are closed under the assumed weak convergence. To see how the extra
+floor gives (W6), center the coefficient of any packet. A compact
+momentum test in a small neighborhood of zero annihilates the
+centered translation law on every selected index by the uniform
+floor. This is a joint Schwartz evaluation minus its vacuum term,
+so the same holds in the limit. In the positive cyclic construction
+the invariant projection therefore kills all centered packet vectors.
+Density gives vacuum simplicity, and the vacuum isolation criterion
+of~\cite{tw} gives spacelike clustering. The limit is admissible.
+Applying (i) upgrades the floor to \(\delta/2\). The intermediate
+floor was needed only on the selected filter.
+\end{proof}
+
+\formal{\lean{PC141Closure}{Certified.closed_through},
+\lean{PC141Closure}{Certified.closed}, \tw{WeakLimit}{mass_bound},
+\lean{PC141Endpoint}{InteriorCutsAt}, \lean{PC141Endpoint}{certify},
+\lean{PC141Stability}{full}.}
+
+For finitely many species and a Wightman target in (i), there is also
+a one-sided condition with no admissibility requirement on the
+approximants. Fix the tests of~\eqref{eq:functional} at \(\delta\)
+once and for all. It suffices that
+\begin{equation}\label{eq:liminf}
+   \text{for every }\epsilon>0,\qquad
+       \Rea\mathcal L_\delta(D_i)\le\epsilon
+                          \quad\text{frequently}.
+\end{equation}
+Indeed weak convergence through four gives convergence of this
+real number. A positive limit contradicts~\eqref{eq:liminf}.
+Nonnegativity is needed only at the target. The tests and the cut in
+this argument are fixed. It gives no estimate based on a small
+nonzero error in a single experiment.
+
+For arbitrary label sets one can instead require, separately for each
+local value \(N_{D_i}(R)\), frequent smallness of its absolute value
+to every prescribed accuracy. For each \(0<b<\delta\) and each
+\(g\in C_c^\infty(B_b)\) impose the same requirement on
+\(W^{D_i}_{uu}(\mathcal A g)\). The indices for individual tests may
+be unrelated. Each number has a limit and must vanish there.
+The spectral interpretation~\eqref{eq:onepair} is used at the target
+only.
+
+\formal{\lean{PC141SingleTest}{linear_limit}, \lean{PC141SingleTest}{liminf},
+\lean{PC141Stability}{LocalSmall}, \lean{PC141Stability}{Small},
+\lean{PC141Stability}{prescribed}.}
+
+\subsection{Convergence of shear observations}
+
+Weak convergence can be replaced by convergence of a much smaller
+family of readings at the price of a uniform bound. Write
+\[
+      q_D(g)=\Rea W_D(u(\bar g)u(g)),\qquad g\in\Sch_1 .
+\]
+A shear envelope \(C\) is a finite bound \(q_D(g)\le C(g)\) for
+every complex \(g\), common to the indicated comparison theories.
+It need not be known from the observed function. There is no bound
+on the other component \(v\).
+
+\begin{proposition}\label{prop:observed}
+Let the shear readings~\eqref{eq:row} converge pointwise to those of
+an admissible \(D\). For each \(0<b<\delta\) suppose some envelope
+\(C_b\) exists such that the set
+\[
+ \{i : D_i\text{ is Wightman},\quad
+        q_{D_i}(g)\le C_b(g)\ \text{for all }g,\quad \cut_b(D_i)\}
+\]
+meets every filter member. All three requirements are imposed at
+the \emph{same} index.
+Then \(\cut_\delta(D)\) holds. If the fixed local readings converge
+to those of \(D\) and each is frequently arbitrarily small in modulus,
+then \(D\) is certified at \(\delta\).
+\end{proposition}
+\begin{proof}
+On the restricted filter the Cauchy--Schwarz inequality gives
+\[
+   \abs{W^{(i)}_{uu}(f\otimes g)}\le\sqrt{C_b(\bar f)C_b(g)} .
+\]
+The uniform boundedness
+argument on Schwartz spaces in~\cite{tw} gives equicontinuity on
+joint tests. For clarity, the span of the pinned two-point tests
+together with all common null tests of translation-invariant spectral
+functionals is dense. Otherwise separation would give a nonzero
+functional with those restrictions annihilating all readings,
+contrary to fixed-insertion determination. Equicontinuity therefore
+upgrades convergence of the readings to weak convergence of
+\(W_{uu}\). Apply~\eqref{eq:onepair} on the fixed test at each index.
+Pass to all interior cuts as before. The additional local assertions
+follow by scalar convergence and Proposition~\ref{prop:fixed}.
+\end{proof}
+
+\formal{\tw{FixedInsertion}{pinned_limit}, \lean{PC141Shear}{shear_bounded},
+\lean{PC141Shear}{test_limit}, \lean{PC141Shear}{endpoint},
+\lean{PC141JointTests}{endpoint}.}
+
+\begin{corollary}[Finite rejection with errors]\label{cor:reject}
+Fix a Wightman target \(D\) failing certification at \(\delta>0\).
+For each specified comparison envelope \(C\) there is a finite
+selection \(J\) of the fixed local values and shear readings, and an
+\(\epsilon>0\), such that any readings within \(\epsilon\) of the
+target on \(J\) differ by more than \(\epsilon\) somewhere on \(J\)
+from every certified hierarchy obeying \(C\).
+\end{corollary}
+\begin{proof}
+If all finite selections could be matched to arbitrary accuracy,
+order the requests by increasing inclusion and decreasing tolerance.
+Choose a witness for each request. The resulting net converges on
+all the indicated readings and the witnesses are certified with the
+same envelope. Proposition~\ref{prop:observed} gives a contradiction.
+Take a third of the separating tolerance and apply the triangle
+inequality. Conversely a certified target fits every finite request
+with its own diagonal envelope.
+\end{proof}
+
+The witness set and noise margin can depend on the target and the
+envelope. No numerical condition number or uniform sample size
+follows. A failure here excludes the stated sufficient certificate.
+It need not exclude the physical lower bound itself.
+
+\formal{\lean{PC141Shear}{fits_iff}, \lean{PC141Shear}{separate},
+\lean{PC141JointTests}{approx_iff}, \lean{PC141JointTests}{reject}.}
+
+\subsection{Constructing a limit and selecting one}
+
+A diagonal bound through degree \(d\) on a set \(T\) of indices means
+\begin{equation}\label{eq:diag}
+ \forall\, l\ (|l|\le d)\quad\exists C_l<\infty\quad
+         \forall\, i\in T,\qquad \Rea W_i(l^*l)\le C_l .
+\end{equation}
+The word includes its smearings. A diagonal tail means one filter
+member \(T_d\) on which~\eqref{eq:diag} holds, chosen before the word.
+The following two results have different conclusions.
+
+\begin{theorem}[Selection]\label{thm:selection}
+Suppose~\eqref{eq:interior} holds. For every \(d\) assume that there
+exist \(0<b_d<\delta\) and a filter member \(T_d\) such that
+\eqref{eq:diag} holds on
+\[
+             T_d\cap\{i:\mathsf{Certified}_{b_d}(D_i)\}.
+\]
+Then a finer ultrafilter has a weak limit certified at \(\delta\).
+For a sequence with countably many species and diagonal bounds at
+all degrees on the whole sequence, a subsequence has such a limit.
+An eventual strictly positive lower bound on the modulus of the
+variance of one fixed word ensures excitation in that subsequence
+limit.
+\end{theorem}
+
+\begin{proof}
+The certified sets in~\eqref{eq:interior} are nested. Each finite
+intersection contains the set at the largest prescribed cut and
+therefore meets every member of the filter. Extend the resulting
+family to an ultrafilter. On it every fixed interior cut holds
+eventually and so does the bound at each degree. For each order,
+split product tests in two and apply Cauchy--Schwarz. The bounds
+give a common continuous seminorm on joint tests by the product
+estimate and uniform boundedness~\cite{tw}. Compactness of closed
+bounded disks gives pointwise ultrafilter limits, continuous by the
+same seminorm. The limits agree at all orders. Apply part (ii) of
+Theorem~\ref{thm:endpoint}. In the sequence case one may diagonalize
+on countable dense tests at all tuples and a countable cofinal
+family of interior cuts. The uniform bounds extend convergence to
+every test. The fixed word variance passes by scalar convergence.
+\end{proof}
+
+\formal{\lean{PC141Endpoint}{select}, \lean{PC141Stability}{AlongCuts},
+\lean{PC141Stability}{selected}, \tw{FixedTails}{ultra},
+\lean{PC141Endpoint}{compactness}, \lean{PC141Endpoint}{nontrivial}.}
+
+\begin{theorem}[Growing finite orders]\label{thm:growing}
+No complete theory need be supplied at any index. Suppose the
+following hypotheses hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each \(N\), eventually (W1), (W3)--(W5) hold through
+order \(N\) and positivity holds for sums of packets of degree at most
+\(\lfloor N/2\rfloor\). There is a diagonal tail at every degree.
+\item For each order take the balanced split \((n,m)\) with
+\(n\le m\le n+1\), \(n+m\) equal to that order. For every label
+tuple use nonempty open windows of strictly ordered positive Euclidean
+configurations. Fix the first event in each nonempty left block at
+a rational reference event in its window. All reflected readings
+with the remaining events rational in the windows converge.
+\item For each pair \(a,b\) of the rational window packets of
+the same label list and each \(\epsilon>0\), for every sufficiently
+large integer \(k\) one has frequently in \(i\)
+\[
+  |D_i(a^*\tau_{k e}b)-\overline{D_i(a)}D_i(b)|<\epsilon ,
+\]
+where \(e\) is the fixed spatial axis. The packets here are the
+Schwartz tests representing the corresponding continued vectors.
+\item The fixed local and interior shear tests are frequently
+arbitrarily small separately, as specified after~\eqref{eq:liminf}.
+\end{enumerate}
+Then the whole family has a unique weak limit and it is certified
+at \(\delta\).
+\end{theorem}
+
+\begin{proof}
+By (i) each finer ultrafilter gives a limit satisfying (W1)--(W5)
+by the preceding compactness argument at each degree. By (ii) and
+the fixed-insertion theorem of~\cite{tw}, all these limits coincide.
+If an original coordinate failed to converge, an ultrafilter could
+retain its separation from the common limit. Thus the full weak
+limit exists. At each fixed \(k\) the cluster defect in (iii) has
+a limit, so its limiting modulus is at most \(\epsilon\) for all
+sufficiently large \(k\). The window cluster criterion of~\cite{tw}
+upgrades this to (W6). We can now apply the separate low-order
+tests (iv) to this admissible target.
+\end{proof}
+
+\formal{\tw{TruncatedAxioms}{Truncated}, \tw{GrowingOrders}{DiagonalTail},
+\tw{FixedTails}{reconstruction}, \tw{GrowingCluster}{WeakLimit.cluster_iff},
+\lean{PC141Stability}{genuine}.}
+
+There are two useful variants. If~\eqref{eq:interior} holds in addition
+to (i) and (ii), the selected positive floor supplies clustering and
+the endpoint theorem applies directly. Alternatively, for finitely
+many species one may replace (ii) by convergence, in every order, of
+products of translates of a fixed shape with nowhere vanishing real
+momentum response. Each center varies independently over a dense
+subset of an open region. With (i) and (iii), the shape determination
+theorem of~\cite{tw} gives the Wightman limit. It suffices to have
+frequent arbitrarily small modulus of the score
+\(\sum_R |N_{D_i}(R)|+\Rea Z_\delta(D_i)\), using the fixed tests
+of~\eqref{eq:functional}. This score agrees with the real linear
+reading at admissible data. The absolute values on raw residuals
+matter when the approximants need not be admissible.
+
+\formal{\lean{PC141Stability}{fixed}, \lean{PC141Stability}{fourth},
+\lean{PC141SingleTest}{growing}.}
+
+\subsection{Finite assignments and phase averages}
+
+The witnesses for Corollary~\ref{cor:reject} are whole theories.
+There is also a criterion involving only finite assignments of
+numbers. Encode the local squares, the spectral equations on compact
+tests and the proposed readings as scalar constraints. For the
+underlying hierarchy use the finite consistency theorem
+of~\cite{tw}. One first chooses common continuous Schwartz seminorm
+bounds for each tuple and a common cluster schedule for a determining
+class of words and accuracies. Every finite request for the equations,
+inequalities and continuity constraints, at every positive tolerance,
+must then admit bounded assignments to its finitely many packet
+values. The assignments can vary with the request. Compactness in
+the product of bounded disks and passage from dense tests using the
+common bounds yield one hierarchy obeying all the exact constraints.
+Conversely its packet values provide the assignments.
+
+In particular, if the proposed shear function comes from a Wightman
+system already satisfying the local laws, success for \emph{all}
+requests at \(\delta>0\) is equivalent to its cut there. The forward
+direction uses the certified completion and Theorem~\ref{thm:row}.
+For countably many species a countable reduction with
+Gaussian-rational assignments is available. Neither direction gives
+a finite stopping rule for acceptance.
+
+\formal{\lean{PC141Scalar}{Trials}, \lean{PC141Scalar}{trials_iff},
+\lean{PC141Shear}{scalar_iff}, \lean{PC141Shear}{rational_iff},
+\lean{PC141Shear}{physical_of_trials}.}
+
+Finally let \(D_\alpha\) be Wightman hierarchies on the same finite
+species and use the same functional in all phases. Suppose
+\(\alpha\mapsto\Rea\mathcal L_\delta(D_\alpha)\) is continuous
+and integrable for a measure \(\lambda\) giving positive mass to
+every nonempty open set. Then
+\begin{equation}\label{eq:phases}
+ \int\Rea\mathcal L_\delta(D_\alpha)\,\dd\lambda(\alpha)=0
+ \quad\Longleftrightarrow\quad
+       \mathsf{Certified}_\delta(D_\alpha)\text{ for every }\alpha .
+\end{equation}
+Indeed a nonnegative continuous function positive at one point would
+be bounded below by a positive constant on a nonempty open set.
+No common Hilbert space is assumed. This conclusion is about an
+average of the specified scalar readings. Identifying such a reading
+in a Wilson limit is a separate problem.
+
+\formal{\lean{PC141SingleTest}{phases}.}

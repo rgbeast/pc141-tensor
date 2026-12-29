@@ -1,0 +1,141 @@
+% Build with paper/build.sh. The script resolves theorem links before typesetting.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=24mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{Lato}
+\setmonofont[Scale=.80]{DejaVu Sans Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{xcolor,fancyhdr,booktabs,tabularx,enumitem,needspace,titlesec}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{quiet}{HTML}{435967}
+\definecolor{teal}{HTML}{006760}
+\definecolor{rulecolor}{HTML}{AAC4C8}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={A sharp spin-two criterion for the physical mass gap from tensor Wightman data},
+ pdfauthor={Grigory I. Rubtsov},
+ pdfsubject={Stress tensors, the physical spectrum and stable tests in four dimensions},
+ pdfkeywords={axiomatic quantum field theory, Wightman distributions, tensor fields, spin two, mass gap, Ward identities, Lean}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}Spin two and the physical mass gap}
+\fancyhead[R]{\sffamily\small\color{quiet}Grigory I. Rubtsov}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-141}{Physics Commons PC-141}\hspace{1em}\textperiodcentered\hspace{1em}Lean 4.35.0}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrule}{\color{rulecolor}\hrule height .45pt}
+\renewcommand{\footrule}{\color{rulecolor}\hrule height .45pt\vspace{2mm}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{teal}{\thesubsection}}{.8em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .4ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .6ex minus .4ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.7pt plus .4pt}
+\setlength{\emergencystretch}{2.8em}
+\setlist{leftmargin=*,topsep=.5ex,itemsep=.4ex,parsep=.25ex}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.045}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{research}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\AddToHook{env/theorem/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/definition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{6\baselineskip}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathbf i}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\Vf}{\overline V_+}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ts}{\otimes}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\graph}{\operatorname{graph}}
+\newcommand{\impart}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\PC}{\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-141}{Physics Commons PC-141}}
+\newcommand{\TW}{\href{https://github.com/rgbeast/TensorWightman/tree/29dc10e95a256338594ace80c7468d945cf5fea1}{TensorWightman}}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\suppm}{\operatorname{supp}}
+\newcommand{\cyl}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Spec}{\operatorname{spec}}
+\newcommand{\gap}{\mathsf{Gap}}
+\newcommand{\cut}{\mathsf{Cut}}
+\newcommand{\Law}{\mathsf{Law}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dmu}{\,\mathrm d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pvec}{\symbf p}
+\newcommand{\xvec}{\symbf x}
+\newcommand{\kvec}{\symbf k}
+\newcommand{\normi}[1]{\norm{#1}_{\infty}}
+\newcommand{\hc}{\mathcal H_{\perp}}
+\newcommand{\red}{H_{\perp}}
+\newcommand{\Dtwo}{\Delta_2}
+\newcommand{\prob}{\xi}
+\newcommand{\proofsketch}{\textit{Proof.}\enspace}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\input{destinations.tex}
+\input{proof-report.tex}
+\newcommand{\lean}[2]{\begingroup
+ \edef\dest{\csname dest:#1:#2\endcsname}%
+ \ifcsname shown:\dest\endcsname\else
+   \expandafter\gdef\csname shown:\dest\endcsname{yes}%
+   \hypertarget{article-\dest}{}%
+ \fi
+ \hyperlink{source-\dest}{\src{#2}}\endgroup}
+\newcommand{\tw}[2]{\href{\csname tw:#1:#2\endcsname}{\src{#2}}}
+\newcommand{\entry}[3]{\hypertarget{source-#1}{\hyperlink{article-#1}{\src{#2}\,{\normalfont\scriptsize\sffamily L#3}}}}
+\newcommand{\codefile}[2]{\par\needspace{2.2\baselineskip}\noindent\textbf{\color{ink}\src{#1}}\quad#2\par}
+\newcommand{\formal}[1]{\par\nobreak\begingroup\small\sffamily\raggedright\interlinepenalty=10000
+ \setlength{\parindent}{0pt}\textcolor{teal}{\textbf{Lean}}\enspace #1\par\endgroup\smallskip}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{ink}#1.}\enspace}
+\begin{document}
+\input{introduction}
+\input{hypotheses}
+\input{stress}
+\input{charge}
+\input{continuation}
+\input{sharp}
+\input{edges}
+\input{shear}
+\input{single}
+\input{limits}
+\input{obstructions}
+\input{discussion}
+\input{verification}
+\input{family}
+\input{count}
+\input{references}
+\input{index}
+\end{document}

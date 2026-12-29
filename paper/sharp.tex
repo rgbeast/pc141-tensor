@@ -1,0 +1,94 @@
+\Needspace{9\baselineskip}
+\section{Why the factor is one half}\label{sec:sharp}
+
+\begin{proof}[Proof of the spectral assertions of Theorem~\ref{thm:main}]
+If \(\hc=0\), they are immediate. Otherwise suppose \(m<A=\delta/2\).
+Set
+\[
+    h=\pi/2,\qquad d=A-m,\qquad c=d/(2h),\qquad \epsilon=c/8 .
+\]
+Choose \(m<b'<b<m+c/2\), using \(b'\) in~\eqref{eq:low} to choose
+the word. From~\eqref{eq:flux}, \eqref{eq:at0} and the
+superexponential error~\eqref{eq:tail}, some \(c_F>0\) satisfies
+\begin{equation}\label{eq:conflict}
+                 |J_s(0)|\ge c_F e^{-sb}
+                    \quad\text{for arbitrarily large }s .
+\end{equation}
+The exact charge gives this eventually. The sparse version suffices,
+taking loss \(b-b'\). By Lemma~\ref{lem:point}
+and~\eqref{eq:tail}, the real estimate~\eqref{eq:real} holds also
+for \(J_s\), using half the tolerance in the two preliminary estimates.
+
+Write \(F_s(z)=J_s(\delta\sinh z)\). For \(z=x+iy\), \(|y|<h\),
+the real part of \(\sinh z\) vanishes only at \(x=0\), where
+\(|\sin y|<1\). Hence \(F_s\) is holomorphic in the strip.
+On each compact subrectangle it is eventually bounded by
+\(e^{s\epsilon}\) by Proposition~\ref{prop:slit}.
+On the real segment we have the stronger estimate
+\begin{equation}\label{eq:bottom}
+       |F_s(x)|\le\exp\{s(\epsilon-A\cosh x+d)\},
+\end{equation}
+since \(A\cosh x-d\ge0\) and
+\[
+ m^2+A^2\sinh^2x-(A\cosh x-d)^2=2Ad(\cosh x-1)\ge0 .
+\]
+
+\input{strip}
+
+For the first comparison let \(B(z)=(z-ih)\sinh z\).
+On \(0\le y\le h\),
+\[
+ B_R(x,y)=\Rea B(z)
+  =x\sinh x\cos y+(h-y)\cosh x\sin y\ge0 .
+\]
+Choose \(\gamma>0\) so small that \(\gamma B_R\le c/4\) on
+\(|x|\le1,\ 0\le y\le1\). Next choose \(X\ge1\) with
+\(\gamma X\ge2A\), then \(1<u<h\) with
+\(A\cosh X\cos u<\epsilon\). All rectangles are fixed before taking
+\(s\) large. On \(|x|\le X,\ 0\le y\le u\) use
+\[
+             V(z)=A\cosh z-d-i(d/h)z-\gamma B(z).
+\]
+On the bottom \(\Rea V\le A\cosh x-d\).
+On the top \(\Rea V\le\epsilon\) since \(-d+(d/h)y\le0\).
+On the vertical sides \(\cosh X\le2\sinh X\) and the choice of \(X\)
+give \(\Rea V\le0\). By~\eqref{eq:bottom} and the compact bound,
+the maximum-modulus principle gives throughout this rectangle
+\begin{equation}\label{eq:outer}
+                   |F_s e^{sV}|\le e^{2s\epsilon}.
+\end{equation}
+
+For the second comparison put \(W_0(z)=A\cosh z-d-cz^2\).
+On the upper half of the boundary of \(|x|,|y|\le1\), either
+\(|x|=1\) or \(y=1\). Therefore
+\[
+       \Rea(V-W_0)=c(2y+x^2-y^2)-\gamma B_R\ge 3c/4.
+\]
+By~\eqref{eq:outer}, \(|F_s e^{sW_0}|\le e^{-sc/2}\) there.
+Apply the first argument to \(F_s(-z)\) and use evenness of \(W_0\)
+to get the same estimate on the lower boundary. The maximum-modulus
+principle on the square and \(W_0(0)=m\) give
+\[
+                     |J_s(0)|\le e^{-s(m+c/2)}
+\]
+eventually. This contradicts~\eqref{eq:conflict}, also when \(m=0\).
+No division by \(F_s\), or boundary control at the cuts, has been used.
+
+Thus \(m\ge A\). Functional calculus on \(\hc\) gives
+\eqref{eq:coercive} and~\eqref{eq:heat}. The boost argument of
+Section~\ref{sec:adjacent} excludes \(p^2<A^2\) in the reduced
+support, including nonzero null momenta. The vacuum contributes only
+at the origin, yielding~\eqref{eq:bands}.
+\end{proof}
+
+\formal{\lean{SpinGap}{into_slit}, \lean{SpinGap}{upper},
+\lean{SpinGap}{gain}, \lean{SpinGap}{improvement},
+\lean{SpinGap}{analytic_gap}, \lean{MultiMain}{SparseWard.mass_gap},
+\lean{ReconGap}{theorem_one}, \lean{PC141Gap}{all_models}.}
+
+The role of the two adjacent spectral variables is visible
+in~\eqref{eq:adjacent}. Replacing the average energy by an estimate
+that loses a fixed fraction would change the real-axis barrier. The
+superexponential truncation retains the full rate on every fixed
+compact interval. The next section shows that the factor surviving
+these comparisons is attained by a field theory.

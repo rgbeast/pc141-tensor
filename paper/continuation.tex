@@ -1,0 +1,302 @@
+\Needspace{9\baselineskip}
+\section{Transverse truncation and the slit plane}\label{sec:continuation}
+
+Fix the word in~\eqref{eq:low}. We now construct a holomorphic function
+whose value at zero detects that word. The argument follows
+Stage~I~\cite{stage}. The compact identity also appears in the sharp
+argument of Ragin~\cite{rag}. We give the estimates, since in the
+formal implication neither the continuation nor a bound on its growth
+is an input hypothesis.
+
+\subsection{Eliminating the scalar part before removing a cutoff}
+
+Introduce the trace-adjusted curl
+\begin{equation}\label{eq:K}
+ K_{abc}=\partial_aT_{bc}-\partial_bT_{ac}
+  -\tfrac13(\eta_{bc}\partial_a-\eta_{ac}\partial_b)
+                        \eta^{ij}T_{ij}.
+\end{equation}
+In Euclidean components use \(\delta_{ab}\) in both metric positions.
+Under the cut, every positively heat-damped vacuum insertion of \(K\)
+has energy support in \([\delta,\infty)\). Indeed, at low timelike
+mass only the trace form on the transverse three-space can survive
+Lemma~\ref{lem:KL}. The corresponding amplitude is proportional to
+\(\eta_{bc}-p_b p_c/p^2\), whose metric trace is three. Its first two
+terms in~\eqref{eq:K} cancel the trace correction. On the nonzero
+light cone use~\eqref{eq:null}, and at zero use the derivative.
+This applies in every rotated quantization of the Euclidean section.
+
+For separated Euclidean insertions let \(\Theta_T=\sum_jT_{jj}\).
+The tensor
+\[
+ \begin{aligned}
+ B_{acb}={}&y_a T_{bc}-y_c T_{ba}+
+                  \delta_{bc}y_d T_{da}-\delta_{ba}y_d T_{dc}\\
+           &-\tfrac13(y_a\delta_{bc}-y_c\delta_{ba})\Theta_T
+ \end{aligned}
+\]
+is antisymmetric in \(a,c\). Differentiating and using conservation
+gives \(\partial_a B_{acb}=2T_{bc}+y_a K_{abc}\).
+The undifferentiated contributions of the first two pairs of terms
+are \(3T_{bc}\) and \(\delta_{bc}\Theta_T-T_{bc}\), and the last term
+removes the trace. Integrating against \(\partial_c\chi\) kills the
+symmetric Hessian by antisymmetry. Thus
+\begin{equation}\label{eq:compact}
+       \int y_a\partial_c\chi(y)[K_{a0c}(y)]_s\,\dd^4y
+                                      =-2\Phi_F(s).
+\end{equation}
+All derivatives here are taken away from the external insertions.
+
+Choose a smooth step \(\vartheta\) from zero to one with derivative
+\(\zeta\) supported in \([-1/2,1/2]\). For \(s\ge5\) set
+\begin{align}
+ f_{j,s}(x)&=\int\zeta(t)[K_{j00}(t,x)]_s\,\dd t,&
+ a_s(x)&=-i\sum_{j=1}^3 x_j f_{j,s}(x),\label{eq:as}\\
+ I_s(q)&=\int_{\R^3}a_s(x)e^{-iqx_1}\,\dd^3x &&(q\in\R).
+ \label{eq:Is}
+\end{align}
+First keep \(s\) fixed. In the direction of any largest coordinate
+of \(y\), place a reflection plane beyond both compact groups.
+The \(K\) insertion on the far side, after reserving one unit of
+damping, has spectral floor \(\delta\). Its translations parallel to
+the plane preserve the norm. Cauchy--Schwarz on the eight faces
+gives \( |[K_{abc}(y)]_s|\le C_s e^{-\delta\normi y}\) outside a
+large cube. This suffices for integrability at fixed \(s\).
+
+Multiply \(\vartheta(y_0)\) by a product of four smooth cutoffs equal
+to one on \([-R,R]\), supported in \([-2R,2R]\), with derivatives
+\(O(1/R)\). This is a separator for large \(R\).
+When a derivative hits the product, the factor \(y_a\) costs \(O(R)\).
+The contribution is \(O_s(R^4 e^{-\delta R})\).
+For the derivative of the step use \(K_{000}=0\) and dominated
+convergence. Equation~\eqref{eq:compact} yields
+\begin{equation}\label{eq:at0}
+                  I_s(0)=2i\Phi_F(s).
+\end{equation}
+The limit in the separator radius precedes every large-\(s\) estimate.
+
+\formal{\lean{KallenLehmann}{Law.curl_floor}, \lean{Flux}{compact_flux},
+\lean{Surface}{ward_limit}, \lean{Ward}{ward_origin}.}
+
+\subsection{Uniform spatial bounds}
+
+For a chosen spatial coordinate and orientation \(\sigma=\pm1\),
+write \(x=(\sigma(L+r),u)\) after relabelling, where \(u\in\R^2\),
+\(r\ge0\). Choose \(L>1\) so that the plane at \(\sigma(L-1)\)
+is strictly outside the spatial supports. Quantize across this plane.
+In this paragraph \(\sigma\) denotes a sign. Then
+\begin{equation}\label{eq:line}
+ f_{j,s}(\sigma(L+r),u)
+          =\ip{A_{s,\sigma}}{e^{-rH}B_{j,\sigma}(u)}.
+\end{equation}
+The right vector includes the unit of heat and the \(\zeta\) average
+parallel to the plane. It has energy at least \(\delta\), depends
+continuously on \(u\), and has bounded norm independent of \(u,s\).
+
+For the left norm, reflect the two external groups in this spatial
+plane, then group the four words by \emph{original} time. Time and
+spatial reflections commute on the points and tensor labels, including
+the conjugations. The positive-time group is a translate of the fixed
+product of the centered word with its spatial reflection. Their
+spatial supports are disjoint, so the construction with tied times in
+Section~\ref{sec:section} gives a fixed vector \(W_\sigma\). Hence
+\[
+       \norm{A_{s,\sigma}}^2
+       =\ip{W_\sigma}{e^{-sH}W_\sigma}\le\norm{W_\sigma}^2 .
+\]
+There are only six spatial faces. Choosing a largest coordinate gives
+the uniform bound
+\begin{equation}\label{eq:spatial}
+      |a_s(x)|\le C\normi x\, e^{-\delta\normi x}
+                              \quad(\normi x\ge L).
+\end{equation}
+This is stronger than the fixed-\(s\) bound used
+in~\eqref{eq:at0}. The same insertion also admits the following
+description in the original time direction.
+
+\formal{\lean{MultiDouble}{regroup}, \lean{MultiDouble}{double},
+\lean{MultiSpatial}{wordMiddle}, \lean{Operator}{lines}.}
+
+\subsection{The two adjacent momenta}\label{sec:adjacent}
+
+Write \(\Sigma\) for the closed joint support on \(\hc\).
+Lorentz covariance implies \(p^0\ge\sqrt{m^2+|\pvec|^2}\) there.
+Indeed boost a timelike point to rest. A nonzero null point can be
+boosted to arbitrary small positive energy and hence forces \(m=0\),
+as would the origin in the reduced support. For \(z=(p_R,p_L)\)
+define \(E(z)=(p_R^0+p_L^0)/2\) and
+\(k(z)=\mathbf p_R-\mathbf p_L\). The Euclidean triangle inequality
+on \((m,\mathbf p_R)\) and \((m,-\mathbf p_L)\) yields
+\begin{equation}\label{eq:adjacent}
+   E(z)\ge\sqrt{m^2+|k(z)|^2/4}\ge g(k_1(z)),\qquad
+   g(q)=\sqrt{m^2+q^2/4}\qquad(z\in\Sigma^2).
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+There is a tempered distribution \(W_*\) supported in \(\Sigma^2\)
+such that for \(s\ge5\), \(\ell=s-4\),
+\[
+        a_s(x)=W_*\big[e^{-\ell E(z)+i k(z)\cdot x}\big].
+\]
+Use any Schwartz extension agreeing in a neighborhood of the support.
+For each fixed \(L\), \(\sup_{\normi x\le L}|a_s(x)|\le C(1+s)^N\).
+\end{lemma}
+\begin{proof}
+Take the transform in all successive differences of the ordered
+product with the stress slot. In either adjacent gap a vacuum
+projection separates the product into scalar vacuum factors on
+disjoint lists. Thus inserting \(1-P_\Om\) on both sides, where
+\(P_\Om=\ketbra{\Om}\), means a sum of four tempered distributions.
+Their continuation is exactly the separately centered insertion.
+This construction uses no point field between unrestricted Hilbert
+vectors.
+
+To prove the support assertion, translate the block to the right of
+one gap in real spacetime. For a product test, integrating this
+translation with the inverse kernel of a compact momentum multiplier
+\(h\) inserts \(h(P)\) between two vectors. A projection in the
+other gap belongs to one of the two blocks by the factorization.
+The subtraction in the chosen gap therefore inserts
+\(h(P)(1-P_\Om)\), which vanishes when \(h|_\Sigma=0\). Finite sums
+of products are dense after changing to differences and integrating
+out the common translation. The last integration has a continuous
+right inverse obtained with a fixed density of integral one.
+Multiplication by the pulled-back \(h\) is continuous, so the support
+restriction holds for general tests. Apply it in both gaps, with
+the full forward cone in every internal gap.
+
+Freeze the damping at \(s=4,x=0\). For \(|t|\le1/2\) the two adjacent
+time gaps are \(2+\tau_L+t,2+\tau_R-t\) with \(\tau_L,\tau_R>0\).
+The other gaps have a uniform positive lower bound on the compact
+word supports. Pull a test of \(z\) back to the two adjacent momenta,
+multiply by these fixed damped factors, cone cutoffs and word tests,
+and integrate the compact parameters. The product rule bounds each
+Schwartz seminorm by finitely many seminorms of the test of \(z\),
+as the exponential absorbs all polynomial factors. This defines
+\(W_j\) for \(f_{j,s}\). Increasing \(s\) inserts \(e^{-\ell E}\).
+The two spatial phases give \(+i k\cdot x\). Distributional
+differentiation \(W_*=\sum_j\partial_{p_R^j}W_j\) supplies the factor
+\(-ix_j\) and preserves support.
+
+For the local bound, fix a cutoff \(\gamma\) equal to one near the
+product of forward cones and zero outside a fixed thickening. The
+family \(h_y(z)=\gamma(z)e^{-E(z)+ik(z)\cdot y}\) is bounded in
+Schwartz space for \(\normi y\le L\). Use \(h_{x/\ell}(\ell z)\)
+in the pairing. Each derivative costs at most \(\ell\), and polynomial
+weights decrease. This scaling avoids growth from a fixed extension
+into negative energies.
+\end{proof}
+
+\formal{\lean{MultiSpectralFilter}{filter_matrix},
+\lean{MultiCarrier}{Admits.support}, \lean{MultiTemporal}{temporal},
+\lean{Reduction}{Full.contract}, \lean{Ward}{pair_energy}.}
+
+\subsection{A pointwise estimate from finite resolution}
+
+\begin{lemma}\label{lem:point}
+For every compact real interval \(K\) and every \(\epsilon>0\),
+eventually in \(s\), uniformly for \(q\in K\),
+\begin{equation}\label{eq:real}
+                   |I_s(q)|\le e^{s(\epsilon-g(q))}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(\varphi_r(v)=r^{-3}\varphi(v/r)\), \(0<r\le1\), with smooth
+\(\varphi\) supported in the unit ball. Use the spatial transform
+\(\widehat a_s(k)=\int a_s(x)e^{-ik\cdot x}\,\dd^3x\). Fourier
+inversion and Lemma~\ref{lem:two} give
+\begin{equation}\label{eq:packet}
+ \int\widehat a_s(k)\varphi_r(qe_1-k)\,\dd^3k
+       =(2\pi)^3 W_*\big[e^{-\ell E(z)}
+                              \varphi_r(qe_1-k(z))\big].
+\end{equation}
+For fixed \(s\) the Schwartz seminorms of the extended exponential
+in Lemma~\ref{lem:two} grow at most polynomially in \(x\).
+The transformed packet absorbs that growth in every seminorm.
+Completeness of Schwartz space permits integration through \(W_*\).
+
+Let \(N\) bound the derivative and weight orders of \(W_*\).
+Insert a smooth cutoff equal to one near \(\Sigma^2\) and supported
+within distance \(\tau<1\). Convolution of the indicator of the
+\(\tau/2\) neighborhood with a bump of radius \(\tau/4\) gives one
+with bounded derivatives independent of \(s,q,r\). On the support of
+the differentiated test,~\eqref{eq:adjacent} and the \(1/2\)-Lipschitz
+bound of \(g\) give
+\[
+    E(z)\ge g(q)-C_0\tau-r,\qquad
+    1+|z|\le C_1(2+E(z)).
+\]
+Reserve \(e^{-E(z)}\) for polynomial weights. The absolute value
+in~\eqref{eq:packet} is at most
+\begin{equation}\label{eq:packetbound}
+ C_{\tau,\varphi}(1+s)^N r^{-3-N}
+                   e^{-(s-5)(g(q)-C_0\tau-r)} .
+\end{equation}
+
+For any positive integer \(l\) choose \(\varphi\) of integral one
+with all moments of orders \(1,\dots,l-1\) zero. Interpolation at
+zero on \(l\) distinct positive scales gives the required linear
+combination of dilations of a fixed unit bump. The spatial
+estimate~\eqref{eq:spatial} and Lemma~\ref{lem:two} bound the integral
+of \(|x|^l|a_s(x)|\) by \(C_l(1+s)^{N_l}\). Taylor's formula bounds
+the error in replacing the packet average by \(I_s(q)\) by
+\(C'_l(1+s)^{N_l}r^l\). First choose \(\tau,\alpha>0\) with
+\(C_0\tau+(3+N)\alpha<\epsilon/3\), then \(l\) with
+\(l\alpha>1+\max_K g\), and put \(r=e^{-\alpha s}\).
+The remaining losses in~\eqref{eq:packetbound} are subexponential
+uniformly on \(K\), and the Taylor error is smaller. This proves
+the estimate without evaluating \(W_*\) at a momentum point.
+\end{proof}
+
+\formal{\lean{Taylor}{taylor_uniform}, \lean{Ward}{WindowBound},
+\lean{Ward}{rates_of_ward}, \lean{Reduction}{reduction_gap}.}
+
+\subsection{The holomorphic function}
+
+For real \(q\), restrict~\eqref{eq:Is} to \(\normi u\le s^2\) with
+\(u=(x_2,x_3)\) and call the result \(J_s(q)\).
+
+\begin{proposition}\label{prop:slit}
+The functions \(J_s\) extend holomorphically to
+\(\mathcal D_\delta=\C\setminus\{it:|t|\ge\delta\}\).
+On each compact \(K\subset\mathcal D_\delta\) they are bounded by
+\(C_K(1+s)^{N_K}\). Uniformly on the whole real axis, for large \(s\),
+\begin{equation}\label{eq:tail}
+                 |J_s(q)-I_s(q)|\le B e^{-\delta s^2/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The discarded region lies outside the cube of radius \(s^2\).
+The cube of radius \(r\) has volume \(8r^3\), so~\eqref{eq:spatial}
+bounds the error by \(24C\int_{s^2}^\infty r^3e^{-\delta r}\,\dd r\),
+which implies~\eqref{eq:tail}. The slab \(|x_1|\le L\) contributes an
+entire function with the stated growth by Lemma~\ref{lem:two} and
+the uniform spatial bound.
+
+On the two remaining half-lines apply~\eqref{eq:line}. Restrict \(H\)
+to the projection on \([\delta,\infty)\) and write
+\(R_\sigma(q)=(H|_{[\delta,\infty)}+i\sigma q)^{-1}\) there.
+For real \(q\) the Laplace integrals with weights \(1,r\) are
+\(R_\sigma(q),R_\sigma(q)^2\), respectively. With
+\(\alpha=(\sigma L,u_1,u_2)\), \(\beta=(\sigma,0,0)\), each half
+therefore contributes
+\begin{equation}\label{eq:resolvent}
+ -i e^{-i\sigma qL}\sum_j\int_{\normi u\le s^2}
+ \ip{A_{s,\sigma}}{(\alpha_jR_\sigma(q)+
+           \beta_jR_\sigma(q)^2)B_{j,\sigma}(u)}\,\dd^2u .
+\end{equation}
+The left vector may be projected to the same subspace.
+Absolute convergence on the real axis follows from \(e^{-\delta r}\)
+and the finite transverse area. On compact subsets of the slit plane
+the resolvent norm is bounded by the reciprocal distance from
+\(-i\sigma q\) to \([\delta,\infty)\). This gives local domination
+for holomorphy. Area and linear weight cost at most \(C_K(1+s^6)\).
+The scaled denominators in the formal proof have the equivalent
+form \(1+iqp\), \(|p|\delta\le1\). The transverse restriction is
+essential to this estimate. A uniform bound in \(u\) alone cannot
+be integrated over the full plane.
+\end{proof}
+
+\formal{\lean{Continuation}{spatial_bound}, \lean{Continuation}{no_pole},
+\lean{Continuation}{real_moments}, \lean{Continuation}{hol},
+\lean{Continuation}{match_cut}, \lean{Continuation}{growth}.}

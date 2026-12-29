@@ -1,0 +1,192 @@
+\Needspace{8\baselineskip}
+\section{Exact edges and a sharp field model}\label{sec:edges}
+
+\subsection{What happens without a positive input threshold?}
+
+Call the hierarchy \emph{excited} when some word \(l\) satisfies
+\(W(l^*l)>|W(l)|^2\). The left side is real by positivity.
+This is exactly \(\hc\ne0\), by cyclicity and orthogonal projection.
+Local cyclicity also permits a witness consisting of one component
+smeared in any prescribed nonempty open region. In fact, if all such
+components send \(\Om\) into its span, all their products do as well.
+
+\begin{theorem}[Two edges]\label{thm:edges}
+For an excited admissible hierarchy satisfying \(\Law(D)\), the mass
+support in Proposition~\ref{prop:measure} has a least element
+\(\Dtwo\), and
+\[
+ \Spec\red=[m,\infty),\qquad 0\le m\le\Dtwo\le2m,\qquad
+ \cut_b(D)\ \Longleftrightarrow\ b\le\Dtwo\quad(b>0).
+\]
+The set of real lower bounds in~\eqref{eq:coercive}, with \(A\)
+replaced by the proposed bound, is \((-\infty,m]\).
+\end{theorem}
+
+\begin{proof}
+For \(b>m\) a joint support point has \(0<p^0<b\). A boost with
+suitable sign sends its energy continuously to infinity. Hence the
+energy \(b\) occurs in the reduced support. Closure supplies \(m\).
+The assertion about lower bounds follows by spectral calculus.
+If every positive cut held, Theorem~\ref{thm:main} would give arbitrarily
+large lower bounds, impossible on a nonzero space. Thus the positive
+probe measure is nonzero. Its nonempty closed mass support is bounded
+below by zero. Since it has no atom at zero, vanishing on \((0,b)\)
+is equivalent to the displayed condition, including when the least
+support point is zero. A positive physical lower bound \(b\)
+excludes every nonzero momentum of mass below \(b\) by boosts,
+so it implies the cut at the \emph{same} \(b\), even without the
+charge. Hence \(m\le\Dtwo\). For \(\Dtwo>0\) apply
+Theorem~\ref{thm:main} at \(\Dtwo\) for the opposite inequality.
+For \(\Dtwo=0\) it is immediate.
+\end{proof}
+
+Neither minimum asserts the existence of a particle pole or of a
+normalizable energy eigenstate. The proof gives no general interval
+description of the spin support. In a vacuum-only realization every
+positive cut holds. We assign no finite mass edge in this case.
+In an excited theory a failed cut at \(b>0\) implies \(m<b\).
+The inequalities alone do not imply \(m<b/2\) from this failure.
+
+\formal{\lean{PC141Edges}{Excited}, \lean{PC141Edges}{probeMass}, \lean{PC141Edges}{edges}, \tw{LocalExcitation}{WightmanAxioms.local_excitation},
+\lean{PC141JointTests}{cut_of_bound}, \lean{PC141JointTests}{excited_iff},
+\lean{PC141EnergyRay}{physical_ray}, \lean{PC141Operators}{exact_spectrum}.}
+
+\subsection{A common scalar and tensor realization}
+
+\begin{theorem}[Sharpness]\label{thm:free}
+For each \(M_0>0\) there is an excited hierarchy with one real scalar
+and one rank-two species satisfying all the local laws. Its physical
+energy spectrum is \([M_0,\infty)\), its probe mass support is
+\([2M_0,\infty)\), and its full joint support is
+\begin{equation}\label{eq:region}
+ \{0\}\ \cup\ \{p:p^0>0,\ p^2=M_0^2\}\
+        \cup\ \{p:p^0>0,\ p^2\ge4M_0^2\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We give details of the normalization because a model of the two
+spectral laws must also satisfy the charge test on the \emph{same}
+domain. Use the massive scalar and its normally ordered canonical stress
+tensor. Write \(k\in\R^3\) for the lower spatial components,
+\(E_k=(M_0^2+|k|^2)^{1/2}\), \(P_k=(E_k,k)\) in covariant indices,
+and \(\dd\beta(k)=\dd^3 k/((2\pi)^3\,2E_k)\).
+Use finite sequences of continuous, symmetric, rapidly decreasing
+wave functions, with bracket
+\[
+ [u,v]=\sum_{n\ge0}\frac1{n!}\int \overline{u_n(k_1,\ldots,k_n)}
+                 v_n(k_1,\ldots,k_n)\prod_{j=1}^n\dd\beta(k_j).
+\]
+The empty sequence of momenta carries the vacuum. Creation sums over
+the positions in a list and annihilation integrates one entry. The
+extra factorial in the bracket cancels the number of positions.
+The scalar kernels are \(\widehat f(\pm P_k)\). With \(P=P_k,Q=P_l\)
+the pair and exchange vertices of the tensor are
+\begin{align*}
+ V_{ab}(P,Q)&=\eta_{ab}(M_0^2+P\cdot Q)-P_aQ_b-Q_aP_b,\\
+ C_{ab}(P,Q)&=\eta_{ab}(M_0^2-P\cdot Q)+P_aQ_b+Q_aP_b .
+\end{align*}
+Pair creation and annihilation use \(V_{ab}\widehat f(\pm(P+Q))/2\),
+exchange uses \(C_{ab}\widehat f(P-Q)\).
+In the pair terms the sum of the energies controls both momenta.
+In the exchange term decay in their difference combines with rapid
+decay of the incoming wave function. Integration over any contracted
+variable preserves rapid decay of the others by reserving an integrable
+power in that variable. This proves invariance of the domain and
+the adjoint relations. Iteration on the vacuum gives all mixed Gram
+forms and positivity.
+
+The same estimates give separate Schwartz continuity and hence the
+joint tempered distributions by the kernel theorem. Lorentz invariance
+of the shell measure and covariance of the vertices give the tensor
+action. Contraction with \(P+Q\) for \(V\) and \(P-Q\) for \(C\)
+gives zero by the shell equations. For locality, the scalar commutator
+is the difference of the two shell integrals. Its distribution vanishes
+on the spacelike region by the Pauli--Jordan support identity. One can
+see the latter by inserting \(e^{-\epsilon E_k}\) and using the
+holomorphic boost in the direction of the spatial separation. At
+spacelike separation the two limits agree after testing on a compact
+subset. For the tensor take point-split scalar products with the vacuum
+contraction removed inside each vertex. In disjoint spacelike
+neighborhoods all cross commutators vanish. Matrix elements converge
+to those of the displayed kernels by the same sum and difference
+estimates, so the local identity persists.
+
+Translations multiply a sector by the character at the sum of its
+momenta. This gives the forward spectral condition across each gap.
+For a purely spatial displacement, each positive sector of a word
+matrix element tends to zero at infinity by the Riemann--Lebesgue
+lemma on its integrable wave-function product. Only the vacuum term
+survives. Covariance handles every spacelike direction.
+
+\lead{Normalization of the charge}
+Let \(q_R(t,x)=\alpha(t)b(x/R)\) with unit time integral and \(b=1\)
+near zero. The spatial transform is an approximate delta kernel with
+total integral \((2\pi)^3\). In matrix elements change variables to
+the spatial sum or difference and then scale by \(R\). The remaining
+integral has an integrable majorant from rapid decay and
+\(1/E_k\le1/M_0\). Dominated convergence gives
+\[
+  \lim_{R\to\infty}[u,T_{00}(q_R)v]
+                   =[u,(\textstyle\sum_j E_{k_j})v] .
+\]
+Indeed \(V_{00}(P_k,P_{-k})=0\) kills the pair terms, and
+\(C_{00}(P_k,P_k)/(2E_k)=E_k\). The spatial integral cancels exactly
+one shell factor \((2\pi)^{-3}\). This is a weak limit on the common
+domain. In a commutator with a sufficiently localized field the
+difference of two nested plateaux commutes with the field by locality.
+Moving the other field to the bra in the reversed term, the weak limit
+therefore computes the local commutator. The sum of energies generates
+the translation of both types of test, proving~\eqref{eq:charge}.
+
+\lead{The spectra}
+An \(n\)-particle sum has mass at least \(nM_0\), by the reverse
+triangle inequality on the future cone. A scalar heat smear is
+nonzero on the whole one-particle shell. Every future momentum above
+or at pair threshold is the sum of two on-shell momenta. In spatial
+coordinates take \(\pvec/2\pm w\) with \(w\perp\pvec\) and
+\(|w|^2=p^2/4-M_0^2\). At every such pair the trace
+\(\eta^{ab}V_{ab}=4M_0^2+2P\cdot Q\) is positive, so at least one
+diagonal tensor component detects every neighborhood. This proves
+\eqref{eq:region}. The scalar shell alone supplies all reduced
+energies from \(M_0\) up. It also gives the exact reduced energy
+ray after restriction to the scalar species. The restricted cyclic
+subspace inherits the lower bound and the scalar coefficient still
+meets every shell neighborhood. A general subsystem need only
+inherit the lower bound.
+
+The probe has only a pair contribution. In the ordinary
+\(L^2(\beta\otimes\beta)\) normalization its wave function is
+\[
+ \frac1{\sqrt 2} e^{-E_k-E_l}
+                (E_k l_1-E_l k_1)(l_2-k_2).
+\]
+For any \(q>2M_0\) choose \(k=(s,s,0)\), \(l=-k\) with
+\(s^2=((q/2)^2-M_0^2)/2\). The mass is \(q\) and the amplitude is
+nonzero. Continuity yields positive measure in every neighborhood.
+Closure supplies the endpoint even though the displayed function
+vanishes for the rest pair at threshold.
+\end{proof}
+
+\formal{\lean{FockMain}{realization}, \lean{CausalDistribution}{pauli_jordan},
+\lean{LocalityExchange}{locality}, \lean{DynamicsCluster}{cluster},
+\lean{NormalizationMomentum}{charge_limit}, \lean{NormalizationLaw}{normalized},
+\lean{DynamicsJoint}{six_iff}, \lean{ShellProbe}{amplitude_eq},
+\lean{PC141Free}{sharp}, \lean{PC141Free}{saturation},
+\lean{PC141SpinCut}{optimal}.}
+
+Taking \(\delta=2M_0\) completes the optimality claim of
+Theorem~\ref{thm:main}. This verifies sharpness of the joint hypotheses
+in Lean. It does not predict saturation for an interacting model.
+In fact, for a fixed \(\delta>0\) the largest universal open-set
+exclusion is exact. An open set is silent in every certified theory
+precisely if it misses
+\[
+         \{0\}\cup\{p:p^0\ge0,\ p^2\ge(\delta/2)^2\}.
+\]
+For a nonzero point in this set take \(M_0=\sqrt{p^2}\) in the example,
+varying the witnessing theory with the point. The vacuum supplies zero.
+
+\formal{\lean{NormalizationAttained}{universal}, \lean{PC141Free}{joint_spectrum},
+\lean{PC141ScalarSubsystem}{subsystem_bounds},
+\lean{PC141ScalarSubsystem}{exact_ray}.}

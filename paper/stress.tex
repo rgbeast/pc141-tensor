@@ -1,0 +1,195 @@
+\Needspace{8\baselineskip}
+\section{Which part of the stress law is measured?}\label{sec:stress}
+
+In this section we assume admissibility and~\eqref{eq:equations}.
+We do not use the charge. The decomposition into the scalar and
+traceless parts of a conserved stress correlator at positive mass is
+classical~\cite{cfl,meyer,kar}. We specify the measure convention,
+including what happens at mass zero. This also gives a proof without a
+density assumption on invariant mass.
+
+\subsection{A weak little-group argument}
+
+\begin{lemma}\label{lem:KL}
+On \(p^2>0\) put
+\[
+ \pi_p(a,b)=\frac{(p\cdot a)(p\cdot b)}{p^2}-\eta(a,b).
+\]
+There are positive coefficient measures \(\rho,\sigma\) on timelike
+future four-momentum, with \(\sigma\) boost invariant, such that the diagonal
+spectral strength of \(a^\mu b^\nu T_{\mu\nu}\) for real \(a,b\) is
+\begin{equation}\label{eq:KL}
+ \pi_p(a,b)^2\,\dd\rho(p)+
+ \left(\tfrac12\pi_p(a,a)\pi_p(b,b)+\tfrac16\pi_p(a,b)^2\right)\dd\sigma(p).
+\end{equation}
+One may take \(a=a(p)\) continuous and \(b\) constant. On the nonzero
+null cone the stress amplitude \(t_{\mu\nu}\) satisfies
+\begin{equation}\label{eq:null}
+             p_0^2 t_{\mu\nu}=p_\mu p_\nu t_{00}
+\end{equation}
+almost everywhere in the joint resolution.
+\end{lemma}
+
+\begin{proof}
+In the translation spectral resolution the vector \(T_{\mu\nu}(f)\Om\)
+is represented by \(\widehat f(p)t_{\mu\nu}\). To see why amplitudes
+exist, first smear with a common profile \(h\) whose transform is
+\(e^{-p^0}\) on the cone. For two test functions the two ways of
+applying their translation convolutions to a single insertion agree,
+by commutativity of convolution. Hence
+\[
+ \widehat h(P)\,T_{\mu\nu}(f)\Om
+       =\widehat f(P)\,T_{\mu\nu}(h)\Om .
+\]
+Divide by \(\widehat h\) on compact momentum sets and exhaust the cone.
+This yields a locally finite matrix measure \(G\) of scalar products
+of the amplitudes. No global norm of \(t_{\mu\nu}\) is needed.
+Compact approximation of the field tests and conservation imply
+\(p^\mu t_{\mu\nu}=0\). Symmetry is inherited in the same way.
+
+We explain how to use the little group without evaluating a distribution
+at a single momentum. Regard \(G\) as a positive Hermitian form on
+symmetric tensors with measure coefficients. For constant test legs
+collectively denoted by \(a\), covariance gives
+\[
+ \int f(\Lambda p)\,\dd G_a(p)=
+ \int f(p)\,\dd G_{\Lambda a}(p).
+\]
+Here all four real legs are transformed on the right. Differentiation
+along an infinitesimal Lorentz generator \(X\) is legitimate on compact
+smooth tests. It replaces the left integrand by
+\((Xp)\cdot\nabla f\), with the ordinary directional derivative, and
+acts on the four legs on the right.
+
+For a polynomial combination \(X(p)=\sum c_j(p)X_j\) annihilating \(p\)
+identically, apply these identities to \(c_j f\) and sum. Terms with
+\(\nabla f\) cancel. The other differential term vanishes because
+\[
+ \sum_j (X_jp)\cdot\nabla c_j=
+ \operatorname{div}(X(p)p)-\sum_j c_j\operatorname{tr}X_j=0 .
+\]
+For example take
+\((p\cdot u)v\wedge w+(p\cdot v)w\wedge u+(p\cdot w)u\wedge v\),
+where \((v\wedge w)z=v(w\cdot z)-w(v\cdot z)\).
+Taking basis triples spans the stabilizer algebra at every \(p\ne0\).
+Indeed, choose \(u\) with \(p\cdot u=1\) and \(v,w\in p^\perp\)
+to obtain \(v\wedge w\). Thus the infinitesimal invariances hold as
+measure identities. Taking the matrix density with respect to its
+trace in a fixed basis makes them simultaneous almost everywhere,
+since only finitely many basis identities occur. Exponentiation
+preserves the form. Equivalently one can perform the contractions
+directly in the weak identities, as in the formal proof.
+
+At timelike \(p\), pass to its rest frame. Only a symmetric spatial
+three-tensor remains. The rotation-invariant form splits into the
+trace and the five-dimensional traceless symmetric part. For example,
+half-turns eliminate cross terms of diagonal and off-diagonal entries,
+permutations equate the three off-diagonal coefficients, and a
+rotation by \(\pi/4\) in a coordinate plane takes a diagonal
+difference into an off-diagonal tensor. This fixes the form on the
+traceless part up to scale. The squared traceless norm of the
+symmetrization of \(a\otimes b\) in the transverse space equals
+\[
+ \tfrac12\{\pi_p(a,a)\pi_p(b,b)+\pi_p(a,b)^2\}
+                       -\tfrac13\pi_p(a,b)^2 .
+\]
+Absorb the scalar normalization into \(\rho\). Positivity gives both
+nonnegative measures. Uniqueness of the two coefficients and covariance
+give invariance of \(\sigma\). Simple approximation on compact subsets
+of the timelike region, then exhaustion, permits the varying leg.
+
+At nonzero null \(p\) work on \(M/\R p\) by transversality.
+Choose a null \(n\) with \(p\cdot n=1\) and a two-dimensional
+spacelike screen orthogonal to \(p,n\). A null rotation acts in the
+quotient by \(n\mapsto n+\lambda e\), fixing the screen, for any
+screen direction \(e\). In the positive form the squared norm of
+\[
+       t(n,n)+2\lambda t(n,e)+\lambda^2 t(e,e)
+\]
+is constant in real \(\lambda\). The fourth-degree coefficient kills
+\(t(e,e)\) in the quotient by null vectors. The second-degree
+coefficient then kills \(t(n,e)\). Polarization leaves only a multiple
+of \(p_\mu p_\nu\). A zero norm of an amplitude combination means that
+its squared modulus has zero integral, which yields~\eqref{eq:null}.
+This argument never divides by \(p^2\) on the cone boundary.
+\end{proof}
+
+\formal{\lean{PilotMassFixed}{weak}, \lean{PilotFull}{law},
+\lean{KallenLehmann}{Law}, \lean{PilotWResult}{invariant},
+\lean{PilotLieDerivative}{longitudinal}, \lean{PilotNullResult}{amplitude}.}
+
+\subsection{Null sets and exponential measurements}
+
+Take \(a=p_0 e_1-p_1 e_0\) and \(b=e_2\). Then
+\(p\cdot a=\eta(a,b)=0\), so the scalar term vanishes.
+On \(p^2>0\) we obtain
+\begin{equation}\label{eq:positive}
+ \dd\nu(p)=e^{-2p^0}
+  \frac{p_0^2-p_1^2}{2}
+    \left(1+\frac{p_2^2}{p^2}\right)\dd\sigma(p).
+\end{equation}
+This multiplier is strictly positive. At \(p=0\) the pulse factors
+vanish. At nonzero null \(p\), equation~\eqref{eq:null} kills the
+curl in~\eqref{eq:probe}. We have proved the following assertion.
+
+\begin{proposition}\label{prop:measure}
+Let \(\lambda(p)=\sqrt{p^2}\) on the future cone.
+The finite measure \(\lambda_*\nu\) gives no mass to \((-\infty,0]\)
+and has exactly the same Borel null sets as \(\lambda_*\sigma\).
+Consequently
+\[
+ \cut_\delta(D)\quad\Longleftrightarrow\quad
+                         (\lambda_*\sigma)((0,\delta))=0.
+\]
+Their common closed support is the probe mass set. It may contain zero.
+\end{proposition}
+
+Equality of null sets does not imply equality of weights. The
+pushforward of an invariant measure can count infinite orbit volume.
+Neither an input scalar threshold nor absence of null stress before
+applying the curl was required.
+
+\formal{\lean{KallenLehmann}{coefficient012}, \lean{KallenLehmann}{coefficient_pos},
+\lean{MultiProbe}{CompactStress.null_iff}, \lean{MultiProbe}{CompactStress.no_zero},
+\lean{PC141SpinCut}{cut_equivalence}, \lean{PC141SpinCut}{support_equivalence},
+\lean{PC141SpinCut}{from_spin}.}
+
+There is an equivalent large-distance test. Let \(G_{ab}(x)\) denote the
+ordered Euclidean two-point function of \(T^E_{a2},T^E_{b2}\) at
+separation \(x\), where \(T^E_{02}=iT_{02}\) and \(T^E_{12}=T_{12}\) at the continued points. At separated
+points put
+\[
+ \mathcal C(x)=
+ \partial_0^2 G_{11}(x)-\partial_0\partial_1
+        (G_{10}+G_{01})(x)+\partial_1^2 G_{00}(x).
+\]
+With \(F(s)=|\mathcal C((s+2)e_1)|\), \(s\ge0\), rotation of the
+\(01\)-plane and the spectral formula give
+\begin{equation}\label{eq:axis}
+ F(s)=|\mathcal C((s+2)e_0)|=\ip{\prob}{e^{-sH}\prob}
+                  =\int e^{-sp^0}\,\dd\nu(p).
+\end{equation}
+The shift accounts for the heat factor on each leg. The antisymmetric
+pair of directions of the curl is preserved by the rotation. The
+derivatives in the displayed formula act on the common separation.
+
+\begin{corollary}\label{cor:axis}
+The cut holds precisely when some \(C>0\) satisfies
+\(F(s)\le C e^{-s\delta}\) for arbitrarily large \(s\). One may
+equivalently require this eventually, or require the sparse condition
+at each \(0<b<\delta\) with separate constants and times.
+\end{corollary}
+\begin{proof}
+A cut implies \(p^0\ge\delta\) almost everywhere for \(\nu\).
+If it fails, some timelike support point has mass less than \(\delta\).
+A boost puts that point at rest. Invariance of \(\sigma\) and strict
+positivity in~\eqref{eq:positive} give positive \(\nu\)-measure below
+some energy \(b<\delta\). The integral in~\eqref{eq:axis} is then at
+least a positive constant times \(e^{-bs}\), contradicting the sparse
+bound. For interior rates take one strictly between \(b\) and \(\delta\).
+The proof includes \(\prob=0\) without taking a logarithm.
+\end{proof}
+
+\formal{\lean{PilotDPair}{observable}, \lean{PilotCurlAxes}{space_shift},
+\lean{PC141Ward}{axis_iff}, \lean{PC141Ward}{sparse_axis_iff},
+\lean{PC141Ward}{interior_axis}.}

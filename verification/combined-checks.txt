@@ -1,0 +1,110 @@
+Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Tensor Wightman SHA-256 f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57
+PC-141 SHA-256 9bfcb4fe79bb2483fdcaca0774f600813da1f4147b01bac2bccec3fc1c91f68d
+Provenance SHA-256 1489780b94fee87f94759efe99b81fae3d6e7cddf5d29d2f942faceee32127bb
+Tensor Wightman commit 29dc10e95a256338594ace80c7468d945cf5fea1
+Definitional equalities 73
+Heat and translation axiom reports 9
+Heat reports SHA-256 f6ad5ecfbb90802cd5c713ff3c306b171387df0a9b7536250d8270dc5b943549
+Library paths SHA-256 0b85f8df3385eac407174bd8930fcbec7249bf8a79254126e5d89cea03d3a241
+Modules in dependency order, 299 tensor, 587 earlier, 23 client, 11 observations
+Project modules including the root 920
+Safe declarations 19481, theorem declarations 13710
+Replayed 9032 safe declarations
+Replayed 2553 safe declarations
+Replayed 2505 safe declarations
+Replayed 2502 safe declarations
+Replayed 2166 safe declarations
+Replayed 723 safe declarations
+Axioms in the full closure [propext, Classical.choice, Quot.sound]
+Excluded unsafe or partial declarations 21, none used by safe declarations
+Heat and translation paths 9
+Free scalar witness paths 3
+Application specializations 8 paths
+Coordinate and covariance paths 17
+Cutoff and density paths 8
+Schwartz space Baire paths 3
+Library paths 16 roots, 680 required, 80 extra exclusions
+Earlier layers 677 name checks, 976 theorem checks, 120 paths, 2255 required, 800 excluded
+Observation proof paths 12
+Verified 163 named theorems and checked dependency paths
+Adapter kernel replay passed
+Observation axiom reports 119
+Observation reports SHA-256 92a85cb922ac1134a49871e597a1aad01689b2b3ceff4ea81f5c7b48836d275e
+Earlier reports SHA-256 9913b58b276fe90fdd77f695461939df24daf32103e1de2702c4381ed3c59eca
+Public axiom reports 72
+'PC141.Tensor.Approximants.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.of_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.threshold_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.low_orders_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.degree_two_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.degree_two_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.compare_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.reflected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.gram_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.from_distributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.same_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.exact_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.operator_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.degree_two_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.gram_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.norm_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.spin_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.window_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.trials_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.Trials.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.rational_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.excited_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.Trials.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Scalar.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.certified_of_experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.FiniteCuts.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.finite_cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.FiniteCuts.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCutsAt.certify_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCutsAt.analytic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Certified.closed_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Certified.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCutsAt.cluster_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCutsAt.certify_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCutsAt.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.fourth_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.balanced_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorWightman.QFT.ComponentData.gram_convergence_iff_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorWightman.QFT.ComponentData.weak_through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.LowOrders.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.certified_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.certified_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Approximants.fourth_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.reflected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorWightman.QFT.ComponentData.gram_convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorWightman.QFT.ComponentData.full_gram_convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorWightman.QFT.ComponentData.gram_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.StressPair.gap_of_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.stress_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.stress_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.balanced_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.row_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.row_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.Free.fixed_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.vacuum_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.degree_two_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.sparse_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.prescribed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.finite_observation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC141.Tensor.InteriorCuts.analytic_target' depends on axioms: [propext, Classical.choice, Quot.sound]

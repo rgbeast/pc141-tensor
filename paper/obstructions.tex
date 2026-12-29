@@ -1,0 +1,186 @@
+\Needspace{8\baselineskip}
+\section{What finite information can miss}\label{sec:obstructions}
+
+\subsection{Three examples checked in Lean}
+
+All three examples use the same component labels as
+Theorem~\ref{thm:free}.
+
+\lead{A growing truncation need not be a theory}
+Keep the free hierarchy of mass \(M_0>0\) through order \(k+4\)
+and fill its remaining entries with zero. Every stage satisfies the
+indicated finite laws. If this padded hierarchy obeyed full positivity,
+iteration of
+\(|W(l)|^2\le W(l^*l)\) would force every nonempty word value to vanish,
+since the length doubles at each step. This contradicts the nonzero
+scalar two-point form. For any fixed order the entries eventually
+agree with the original hierarchy, so the diagonal, reflected and
+local tests and the frequent cluster condition of
+Theorem~\ref{thm:growing} hold. The unique limit is certified at
+\(2M_0\). The example concerns failure of the zero padding. The
+specified finite data do have an extension.
+
+\lead{Selection need not give convergence}
+Alternate the free masses \(1\) and \(1/4\).
+All theories pass the cut \(1/2\), all diagonal values are bounded
+word by word, and the even indices pass every cut below \(2\).
+But the cut at \(1\) distinguishes the two constant subsequences
+already at order two. The original sequence has no weak limit through
+that order. A finer ultrafilter can give a limit certified at \(2\).
+
+\lead{Selection need not require a common floor}
+Keep mass \(1\) on even indices and use \(1/(i+1)\) on odd indices.
+All theories are excited with the normalized tensor. Arbitrarily late
+terms violate any proposed positive physical floor. On a late tail
+only even indices can pass the cut at \(1\). Thus the diagonal estimates
+selected at this cut suffice at every degree in
+Theorem~\ref{thm:selection}, giving a limit certified at \(2\).
+
+\formal{\lean{PC141Counterexamples}{zero_tail},
+\lean{PC141Counterexamples}{free_recovery}, \lean{PC141Counterexamples}{incompatible},
+\lean{PC141Counterexamples}{no_unique_limit}, \lean{PC141Counterexamples}{no_floor},
+\lean{PC141Counterexamples}{selection_without_floor}.}
+
+\subsection{Fixed lists of Euclidean observations}\label{sec:matching}
+
+Corollary~\ref{cor:reject} first fixes the target and an envelope.
+There is a different question if one fixes a finite list before choosing
+either model. Titov~\cite[Part 3]{titov} varies heavy free masses to
+match two autocorrelations at finitely many time separations. We
+give an extension to mixed moments and their derivatives at separated
+points. The additive lemma below is checked in Lean. The application
+to multiplets, including the massless endpoint, is a separate
+mathematical argument.
+
+\begin{lemma}[Matching analytic sums]\label{lem:match}
+Let \(v:[0,\infty)\to\R^d\) be continuous at zero and real analytic
+at positive arguments. Fix \(0\le\lambda<\mu<l<u\).
+For every sufficiently large integer \(N\) there are two sets of
+\(N\) distinct masses, one with minimum \(\lambda\), the other with
+minimum \(\mu\), all other entries in \((l,u)\), on which the sums
+of \(v\) agree.
+\end{lemma}
+
+\begin{proof}
+In any nonempty open subinterval \(J\subset(l,u)\) the \(v'(x)\)
+span the full direction space \(L\) of the affine hull of the curve.
+Indeed a linear functional annihilating the derivatives makes the
+curve constant after composition on \(J\), hence on the positive
+axis by analyticity and at zero by continuity. Conversely every
+derivative lies in \(L\).
+
+Choose two disjoint open subintervals \(J_1,J_2\). In each choose
+\(r=\dim L\) distinct points whose derivatives form a basis.
+The map taking these \(r\) points to their sum of \(v\)-values has
+invertible derivative as a map into the translated space \(L\).
+It therefore attains a neighborhood of that sum while keeping the
+points distinct and in the same interval. If \(r=0\) the assertion
+is immediate. Otherwise in \(J_1\) attain a difference of sums
+\((v(\mu)-v(\lambda))/k\) for some large integer \(k\). Repeat
+the two lists \(k\) times, then perturb all the repeated masses
+slightly so that each list is simple. The change in the desired
+difference is arbitrarily small in \(L\). Add the \(J_2\) list to
+both sides and vary one copy to correct this error exactly.
+Include the prescribed light entries, and pad both lists by the same
+fresh distinct masses to reach any larger cardinality.
+\end{proof}
+
+\formal{\lean{PC141MassMatching}{span_derivatives},
+\lean{PC141MassMatching}{open_sum}, \lean{PC141MassMatching}{simple_lists},
+\lean{PC141MassMatching}{matching}.}
+
+\begin{proposition}[Separated readings, paper proof]\label{prop:finite}
+Fix a finite list of components of arbitrary mixed Euclidean moments of
+a scalar \(\Phi\) and a stress tensor \(T\), including any prescribed
+finite derivatives at pairwise distinct points of each configuration.
+For any \(\lambda,\mu,l,u\) as in Lemma~\ref{lem:match}, and every
+sufficiently large \(N\), two finite free multiplets on the same two
+generating species agree on the entire list. Their physical edges are
+\(\lambda,\mu\) and their spin edges \(2\lambda,2\mu\).
+\end{proposition}
+
+\begin{proof}
+For distinct masses \(m_i\) take independent real fields
+\(\varphi_i\) and their canonical normal-ordered tensors \(T^{(i)}\),
+with
+\[
+       \Phi=N^{-1/2}\sum_{i=1}^N\varphi_i,\qquad
+       T=\sum_{i=1}^N T^{(i)} .
+\]
+The charge of each sector retains coefficient one.
+At a nonzero Euclidean separation the scalar covariance is
+\[
+      G_m(x)=\int_0^\infty
+       (4\pi t)^{-2}\exp(-m^2t-|x|^2/(4t))\,\dd t .
+\]
+For any fixed finite derivatives, the separation controls the
+small-\(t\) end and \(t^{-2}\) suffices at infinity even at \(m=0\).
+On a complex neighborhood of a positive mass one can impose
+\(\Rea(m^2)>0\). Thus the derivatives are analytic for positive
+mass and continuous at zero. Wick contraction gives the same
+properties for all the single-species moments and their connected
+parts. No coincident-point limit of a Euclidean moment is involved.
+
+Include in \(v(m)\) the real and imaginary parts of every
+single-species connected function \(K_B(m)\) for every nonempty
+subset \(B\) of every requested list of differentiated insertions.
+The number of coordinates is finite and independent of \(N\).
+Connected diagrams belong to one sector. Hence the connected
+function of the displayed generators on \(B\) is
+\(N^{-q_B/2}\sum_i K_B(m_i)\), where \(q_B\) counts the scalar entries.
+The moments are sums over partitions of products of these connected
+functions. Applying Lemma~\ref{lem:match} therefore matches all the
+ordinary moments exactly.
+
+We verify that these generators see the full Hilbert space. The
+Klein--Gordon equations, with \(\mdlgwhtsquare=\partial_0^2-\nabla^2\),
+give the local identities
+\[
+        \prod_{j\ne i}\frac{\mdlgwhtsquare+m_j^2}{m_j^2-m_i^2}\,\Phi
+                                      =N^{-1/2}\varphi_i .
+\]
+Thus scalar polynomials generate every sector. The finite tensor
+product has a unique vacuum and lowest energy on its complement
+equal to the smallest mass. Each stress creates a pair in its own
+sector. The pair amplitudes in Theorem~\ref{thm:free} are nonzero
+arbitrarily close above twice each mass, with no cancellation between
+orthogonal sectors. This includes arbitrarily small positive pair mass
+when the lightest field is massless.
+
+For the massless sector one needs a small domain qualification.
+The measure \(\dd^3 k/(2|k|)\) is locally finite. On finite particle
+vectors with all polynomially weighted \(L^2\) norms finite, pair
+kernels have rapid decay at the sum and the exchange kernel is
+square integrable after inserting sufficiently many inverse weights
+on its incoming leg. This follows from
+\(1+|k|\le(1+|l|)(1+|k-l|)\) and local finiteness, also after any
+fixed output weight. Hence the same smeared Wick products act on a
+common domain. Locality and covariance are those of the free fields,
+and clustering follows from the integrable sector products as above.
+The charge commutator can be checked locally without a uniform
+\(1/m\) estimate. For a localized scalar insertion the current
+commutator has causal support. A spatial plateau containing its
+causal reach over the short time collar makes the integrated
+commutator time independent by conservation. Its value on the time
+slice of the insertion is the canonical equal-time commutator
+\(i[Q,\varphi]=\partial_0\varphi\). This computation is a distributional
+one using the equal-time Cauchy data of the Pauli--Jordan function.
+It extends by the derivation rule to the point-split products, and
+the subtracted vacuum contraction is invariant under joint translation.
+Taking the smeared Wick limit gives the same law on the tensor.
+This verifies the two local hypotheses on the common generators.
+\end{proof}
+
+The lists and the number of underlying sectors may depend on the
+requested data. Appendix~\ref{sec:count} gives an explicit sufficient
+number for the additive construction. Appendix~\ref{sec:family}
+extends the indistinguishability conclusion to certain joint
+smearings and to every light mass in an interval at once.
+No comparison envelope uniform over all requests
+has been imposed. Nor can the proposition be extended to arbitrary
+Minkowski Schwartz tests. For \(\lambda=0<\mu\), a smooth momentum
+bump around a nonzero null point, supported where \(|p^2|<\mu^2/2\),
+can detect the null shell in the scalar two-point function and miss
+every shell of the other model. The single shear test~\eqref{eq:Z}
+is another illustration of the difference between access to an
+integrated distribution and access to finitely many Euclidean jets.

@@ -1,0 +1,188 @@
+\Needspace{9\baselineskip}
+\section{Comparison and implications for PC-141}\label{sec:comparison}
+
+\subsection{Where the assumptions enter}
+
+The implication from a threshold in a stress channel to the entire
+spectrum depends on identifying the tensor with the energy charge.
+For example adjoining a lighter decoupled field while leaving the
+tensor unchanged would preserve its measured autocorrelation.
+The original charge would commute with the new generator and fail
+\eqref{eq:charge}. The local checks prevent this failure.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Information needed once an admissible hierarchy is available.
+Each row specifies its own observation model.}\label{tab:readings}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\toprule
+\textbf{Readings} & \textbf{What follows} & \textbf{Qualification}\\
+\midrule
+Three functions \(uu,uv,vv\) &
+All four ordered pairings &
+Reflected windows with one fixed left event per label\\
+One shear function \(uu\) &
+All probe cuts and the closed mass support &
+Spatial variation and a dense set of right events\\
+Doubly differentiated curl &
+A cut from sparse decay at long distance &
+Symmetry and conservation, separate treatment of null momenta\\
+Two centered time-axis functions &
+Cancellation in \(15B-C\) &
+Additional shell and reading hypotheses in the formal statement\\
+One joint shear test &
+One prescribed cut &
+An exact nonlocal Schwartz pairing\\
+One linear functional &
+The local laws and one prescribed cut &
+Finitely many species, orders two through four\\
+Finite selection with noise &
+Rejection of a failed certificate &
+An envelope fixed for the comparison class\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The last three rows are compatible because the tests use different
+information. A nonzero smooth compact time test cannot have a Fourier
+transform supported inside a strict frequency window. Indeed the
+time transform extends to an entire function. Exact access to the
+joint Schwartz pairing in~\eqref{eq:Z} is a substantive extra resource
+compared with finitely many separated values.
+
+\subsection{Relation to previous work}
+
+\lead{Continuum arguments}
+The framework is that of Wightman and of the positive field
+algebra~\cite{w,bor,sw}. The two tensor coefficients in~\eqref{eq:KL}
+have well-established antecedents~\cite{cfl,meyer,kar}.
+The free pair calculation also has familiar counterparts in the
+form-factor literature~\cite{kkp,kar}. Here the general argument
+requires no assumed incoming particle at the infimum or scattering
+completeness. For domain questions concerning differentiated Wick
+squares see Sanders~\cite{sanders}. The present proof works on an
+invariant domain. It requires no general theorem of essential
+self-adjointness for smeared quadratic fields.
+
+The question and conditional estimate of Hollenbeck~\cite{holl}
+preceded the sharp result of Ragin~\cite{rag}. Ragin uses a compact
+curl identity, causal completion and a mass-sum estimate. For the
+background on causal commutators and completion see~\cite{jl,dyson,bms}.
+Here a pair of adjacent energies controls the real transform of one
+insertion, and the cutoff makes a resolvent construction possible on
+the slit plane. The comparison under Hollenbeck's Euclidean flux
+hypothesis and the present implication from a local Minkowski charge
+have different starting points. Section~\ref{sec:charge} proves the
+direction needed here. We make no converse claim.
+
+\lead{What changed since Stage I}
+The earlier paper~\cite[Sections 6--8 and 11]{stage} already formalized
+the real-momentum estimate, the transverse tail, the continuation and
+the two maximum-modulus comparisons from specified input data.
+It also gave a written field-theoretic construction. The present
+formal implication supplies the joint spectral representation, stress
+law including null momenta, compatible Euclidean insertions of
+arbitrary length and the signed flux from the local charge. It
+connects them to the original component distributions and to the
+generator in every representing model. The free example now
+discharges the combined hypotheses. These changes concern the
+starting assumptions and the verified chain of proofs. The single
+shear reduction, linear test and limit statements describe further
+consequences for different kinds of data.
+
+\lead{Formal reconstruction}
+The main dependency is the companion \TW{} library~\cite{tw}.
+An important comparison is the scalar OSReconstruction project
+in Lean~\cite{oslean}. Its Euclidean reconstruction result covers
+every positive spatial dimension under its growth conditions. Here
+the starting objects are four-dimensional mixed Wightman
+distributions. The proof passes to separated Euclidean values and
+uses them to obtain estimates for the given translations. Deriving
+the tensor hierarchy from Euclidean axioms would require a further
+reconstruction argument. The scalar comparison in~\cite{tw} is
+separate from the proof dependency of this paper. Formal results
+with spin also predate this project. In particular P3r0o0~\cite{p3}
+treats a finite spinning multiplet with ordered pointwise Euclidean
+input and a growth hypothesis. The mixed distributional assumptions
+of Definition~\ref{def:wh} permit an arbitrary set of finite-rank
+species. We claim no priority for reconstruction with spin.
+
+\lead{Inverse questions}
+The compact test with positive Fourier response is consistent with
+classical constructions of smooth bumps~\cite{tlas}. Its use in
+Proposition~\ref{prop:fixed} depends also on the local charge
+comparison. For the related completeness problem for translates
+under a Tauberian condition, see~\cite{fg}.
+Titov~\cite{titov} analyzes time-axis and finite-precision
+data. Sun~\cite{sun} refines the two-function time-axis bounds of
+Stage~I. An upper bound on an effective mass does not give the
+required absence of spectral weight below a positive mass.
+For related bounds on integrated spectral quantities see
+Lawrence~\cite{law} and Abbott, Jay and Oare~\cite{abb}. Our
+finite-rejection statement is qualitative. Its proof supplies no
+numerical reconstruction rate.
+
+\subsection{The remaining Yang--Mills inputs}
+
+On the Physics Commons map~\cite{pc} the primary targets are
+\textbf{YM-E5} for \(SU(2)\) and \textbf{YM-E11} for the remaining
+compact simple groups. The argument is independent of the group.
+For a direct application one still has to establish the following
+facts in the \emph{same} four-dimensional theory.
+\begin{enumerate}
+\item Identify a physical vacuum phase and a complete generating
+family with the mixed distributions of Definition~\ref{def:wh}.
+This is the interface with \textbf{YM-D15}. Traceless packets
+in this setting have also been studied in~\cite{packets}. The label set has to
+generate the intended physical Hilbert space, and some centered
+word must have nonzero norm to obtain a finite physical edge.
+\item Identify a symmetric conserved tensor implementing the local
+commutator on every generator. Proposition~\ref{prop:fixed} reduces
+the tests once the hierarchy and the tensor are identified.
+\item Establish a positive timelike spin-two threshold, for instance
+by~\eqref{eq:Z} or Corollary~\ref{cor:axis}. No such dynamical
+estimate is proved here for a Yang--Mills vacuum.
+\end{enumerate}
+
+\lead{An error bound sufficient for the third step}
+Suppose the first two steps hold in an excited phase. Let
+\(s_j\to\infty\) and suppose readings \(y_j\) of the separated curl
+come with proved error bounds
+\(\big|y_j-\mathcal C((s_j+2)e_1)\big|\le\epsilon_j\).
+For any fixed reference scale \(F_*>0\) in the same units,
+\begin{equation}\label{eq:observed-rate}
+ m\ \ge\ \frac12\limsup_{j\to\infty}
+             \frac1{s_j}\log\frac{F_*}{|y_j|+\epsilon_j}.
+\end{equation}
+Indeed \(0<F(s_j)\le |y_j|+\epsilon_j\) by excitation,
+Theorem~\ref{thm:edges} and~\eqref{eq:axis}. For every positive rate
+below the limsup an unbounded subsequence gives the exponential
+bound of Corollary~\ref{cor:axis}. Apply Theorem~\ref{thm:main} at
+each such rate. This also bounds the limsup by \(2m\).
+A positive fixed absolute error floor would give no positive lower
+bound by this argument. The estimate requires control of the
+continuum reading at those separations, including any error in
+taking the continuum limit.
+
+\lead{Other blocks}
+For \textbf{YM-E9} one still needs appropriate lattice representatives,
+density and convergence of their pairings. For \textbf{YM-E10} a
+reading in a mixture must be related to a specified component.
+The earlier work~\cite{phase} treated mixed Wilson correlations.
+For a precedent using full support for phase transfer see Fedotkin~\cite{fed}.
+Subsequent phase and marker questions include~\cite{phasework,paired}.
+Equation~\eqref{eq:phases} describes one possible transfer when its
+continuity, full support and reading identification hold. Weak
+convergence by itself cannot select a desired phase. The choice of phase also matters for the finite-mass conditions
+in~\cite{nov,ohta}.
+
+The trace threshold in \textbf{YM-E2} is a different spectral
+question~\cite{trace}. A full gap controls a centered trace vector
+in the same space. A trace threshold alone does not establish
+\(\cut_\delta\) here. Three-dimensional stress projections
+such as~\cite{three} also have a different dimension and target.
+In particular no assertion of Yang--Mills existence or of the
+Millennium Prize conclusion~\cite{clay} follows without additional
+physical input.

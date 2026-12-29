@@ -1,0 +1,606 @@
+{
+  "repository": "https://github.com/rgbeast/TensorWightman.git",
+  "commit": "29dc10e95a256338594ace80c7468d945cf5fea1",
+  "proof_inputs_sha256": "f9fcca8017e281a1e3ee48c833ca2ac0f7c2b67e5804625feb32d9d8b16b8d57",
+  "driver_sha256": "de3153910a8f27282ff0b88acf0401e1e90766ee535d503fb8cbe77f3b98e2c1",
+  "earlier_imports": {
+    "CausalBoundary": [
+      "TensorWightman.Cluster"
+    ],
+    "ChargePin": [
+      "TensorWightman.Polarization"
+    ],
+    "ClustAgreement": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustAll": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustAtom": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustAverage": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustBumps": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustCompatible": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustCriteria": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustDensity": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustDiagonal": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustExchange": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustFilter": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustFocus": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustGeometry": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustInput": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustMain": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustOriginal": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustSample": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustSystem": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustTests": [
+      "TensorWightman.ClusterTests"
+    ],
+    "ClustUniform": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustUnique": [
+      "TensorWightman.Cluster"
+    ],
+    "ClustWords": [
+      "TensorWightman.Cluster"
+    ],
+    "CovarianceComponents": [
+      "TensorWightman.VectorAction"
+    ],
+    "CovarianceTest": [
+      "TensorWightman.SpectralCovariance"
+    ],
+    "LimitsBaire": [
+      "TensorWightman.UniformSchwartz"
+    ],
+    "MultiApprox": [
+      "TensorWightman.Schwinger"
+    ],
+    "MultiBoundary": [
+      "TensorWightman.Boundary"
+    ],
+    "MultiBumps": [
+      "TensorWightman.Continuation"
+    ],
+    "MultiCompactStress": [
+      "TensorWightman.Reconstruction"
+    ],
+    "MultiConfig": [
+      "TensorWightman.Euclidean"
+    ],
+    "MultiContinuation": [
+      "TensorWightman.Boundary"
+    ],
+    "MultiCover": [
+      "TensorWightman.Boundary"
+    ],
+    "MultiDomain": [
+      "TensorWightman.Schwinger"
+    ],
+    "MultiLocal": [
+      "TensorWightman.Continuation"
+    ],
+    "MultiMatch": [
+      "TensorWightman.Euclidean"
+    ],
+    "MultiMirror": [
+      "TensorWightman.Schwinger"
+    ],
+    "MultiProbe": [
+      "TensorWightman.Reconstruction"
+    ],
+    "MultiRotation": [
+      "TensorWightman.Euclidean"
+    ],
+    "MultiSeam": [
+      "TensorWightman.Euclidean",
+      "TensorWightman.EuclideanStates"
+    ],
+    "MultiShift": [
+      "TensorWightman.EuclideanShift"
+    ],
+    "MultiState": [
+      "TensorWightman.Schwinger"
+    ],
+    "MultiSteps": [
+      "TensorWightman.Continuation"
+    ],
+    "MultiTilt": [
+      "TensorWightman.Continuation"
+    ],
+    "MultiWeak": [
+      "TensorWightman.Schwinger"
+    ],
+    "ReconAgreement": [
+      "TensorWightman.Uniqueness"
+    ],
+    "ReconCanonical": [
+      "TensorWightman.Uniqueness"
+    ],
+    "ReconDomain": [
+      "TensorWightman.Poincare"
+    ],
+    "ReconExcited": [
+      "TensorWightman.Reconstruction"
+    ],
+    "ReconFields": [
+      "TensorWightman.Representation"
+    ],
+    "ReconGram": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "ReconHilbert": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "ReconMotion": [
+      "TensorWightman.Representation"
+    ],
+    "ReconOriginal": [
+      "TensorWightman.Uniqueness"
+    ],
+    "ReconSpectrum": [
+      "TensorWightman.Representation"
+    ],
+    "ReconStress": [
+      "TensorWightman.Reconstruction"
+    ],
+    "ReconSystem": [
+      "TensorWightman.Reconstruction"
+    ],
+    "ReconTranslation": [
+      "TensorWightman.Poincare"
+    ],
+    "ReconTransport": [
+      "TensorWightman.Uniqueness"
+    ],
+    "ReconUnique": [
+      "TensorWightman.Uniqueness"
+    ],
+    "ReconWords": [
+      "TensorWightman.Fields"
+    ],
+    "ReehBaire": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehCyclic": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehDecay": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehDetect": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehExterior": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehHalf": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehLaplace": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehMotion": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehOne": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehPeak": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehPieces": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehResponse": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehSample": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehSeparate": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehSeries": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehSpectrum": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehTests": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ReehTrace": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehVector": [
+      "TensorWightman.LocalSpectrum"
+    ],
+    "ReehWaveTest": [
+      "TensorWightman.ReehSchlieder"
+    ],
+    "ShellResponse": [
+      "TensorWightman.Coordinates"
+    ],
+    "LawAverage": [
+      "TensorWightman.Bochner"
+    ],
+    "LawBochner": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawBounds": [
+      "TensorWightman.Positive"
+    ],
+    "LawCluster": [
+      "TensorWightman.Representation"
+    ],
+    "LawComplex": [
+      "TensorWightman.Bochner"
+    ],
+    "LawContent": [
+      "TensorWightman.Positive"
+    ],
+    "LawCut": [
+      "TensorWightman.Bochner"
+    ],
+    "LawCyclic": [
+      "TensorWightman.Bochner"
+    ],
+    "LawData": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawFourier": [
+      "TensorWightman.Bochner"
+    ],
+    "LawFunctional": [
+      "TensorWightman.Positive"
+    ],
+    "LawGap": [
+      "TensorWightman.MassBand"
+    ],
+    "LawJoint": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawLayers": [
+      "TensorWightman.Bochner"
+    ],
+    "LawMixed": [
+      "TensorWightman.Reconstruction",
+      "TensorWightman.MassBand"
+    ],
+    "LawPositive": [
+      "TensorWightman.Positive"
+    ],
+    "LawProbe": [
+      "TensorWightman.Reconstruction"
+    ],
+    "LawRegularize": [
+      "TensorWightman.Positive"
+    ],
+    "LawRepresent": [
+      "TensorWightman.Bochner"
+    ],
+    "LawRestricted": [
+      "TensorWightman.Bochner"
+    ],
+    "LawSpectrum": [
+      "TensorWightman.Representation"
+    ],
+    "LawSum": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawSupport": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawTests": [
+      "TensorWightman.Positive"
+    ],
+    "LawTotal": [
+      "TensorWightman.SpectralMeasure"
+    ],
+    "LawTransform": [
+      "TensorWightman.Positive"
+    ],
+    "LawWave": [
+      "TensorWightman.Positive"
+    ],
+    "LawWindow": [
+      "TensorWightman.Bochner"
+    ],
+    "WardContinuous": [
+      "TensorWightman.RationalDetermination"
+    ],
+    "WardMatrix": [
+      "TensorWightman.Reconstruction"
+    ],
+    "PilotAdapter": [
+      "TensorWightman.Translation"
+    ],
+    "PilotAdjoint": [
+      "TensorWightman.Reflection"
+    ],
+    "PilotAgreement": [
+      "TensorWightman.Euclidean"
+    ],
+    "PilotBilinear": [
+      "TensorWightman.TensorProduct"
+    ],
+    "PilotBoundary": [
+      "TensorWightman.Translation"
+    ],
+    "PilotBridge": [
+      "TensorWightman.Cyclic"
+    ],
+    "PilotComplete": [
+      "TensorWightman.Fields"
+    ],
+    "PilotCovariant": [
+      "TensorWightman.Tests"
+    ],
+    "PilotCriterion": [
+      "TensorWightman.Translation"
+    ],
+    "PilotCurve": [
+      "TensorWightman.Cyclic"
+    ],
+    "PilotCut": [
+      "TensorWightman.Reflection"
+    ],
+    "PilotCyclic": [
+      "TensorWightman.Cyclic"
+    ],
+    "PilotDensity": [
+      "TensorWightman.Kernel"
+    ],
+    "PilotDirectional": [
+      "TensorWightman.Translation"
+    ],
+    "PilotElementary": [
+      "TensorWightman.Kernel"
+    ],
+    "PilotEuclidean": [
+      "TensorWightman.Tests"
+    ],
+    "PilotExtension": [
+      "TensorWightman.Kernel"
+    ],
+    "PilotFactor": [
+      "TensorWightman.Polarization"
+    ],
+    "PilotFamily": [
+      "TensorWightman.Support"
+    ],
+    "PilotFields": [
+      "TensorWightman.Tests"
+    ],
+    "PilotFilter": [
+      "TensorWightman.Support"
+    ],
+    "PilotFourier": [
+      "TensorWightman.Fourier"
+    ],
+    "PilotGaps": [
+      "TensorWightman.Kernel"
+    ],
+    "PilotGlobal": [
+      "TensorWightman.Tests"
+    ],
+    "PilotGram": [
+      "TensorWightman.Cyclic"
+    ],
+    "PilotGramWords": [
+      "TensorWightman.Reflection"
+    ],
+    "PilotGrowth": [
+      "TensorWightman.Tests"
+    ],
+    "PilotKernel": [
+      "TensorWightman.Tests"
+    ],
+    "PilotKernelSeries": [
+      "TensorWightman.TensorProduct"
+    ],
+    "PilotLabels": [
+      "TensorWightman.Polarization"
+    ],
+    "PilotLast": [
+      "TensorWightman.Translation"
+    ],
+    "PilotLeading": [
+      "TensorWightman.Polarization"
+    ],
+    "PilotLieGeometry": [
+      "TensorWightman.Fields"
+    ],
+    "PilotLocality": [
+      "TensorWightman.Tests"
+    ],
+    "PilotMassLinear": [
+      "TensorWightman.Fields"
+    ],
+    "PilotMultiplier": [
+      "TensorWightman.Cyclic"
+    ],
+    "PilotNullProjection": [
+      "TensorWightman.Fields"
+    ],
+    "PilotNullTensor": [
+      "TensorWightman.Fields",
+      "TensorWightman.VectorAction"
+    ],
+    "PilotOrdered": [
+      "TensorWightman.Support"
+    ],
+    "PilotOrderedRotation": [
+      "TensorWightman.Polarization"
+    ],
+    "PilotPanel": [
+      "TensorWightman.TensorProduct"
+    ],
+    "PilotPoincare": [
+      "TensorWightman.Tests"
+    ],
+    "PilotProducts": [
+      "TensorWightman.Poincare"
+    ],
+    "PilotProjection": [
+      "TensorWightman.Cyclic",
+      "TensorWightman.SpectralLimits"
+    ],
+    "PilotRapidity": [
+      "TensorWightman.Boosts"
+    ],
+    "PilotRealLines": [
+      "TensorWightman.Tests"
+    ],
+    "PilotRealTest": [
+      "TensorWightman.Tests",
+      "TensorWightman.Polarization"
+    ],
+    "PilotReflect": [
+      "TensorWightman.Tests"
+    ],
+    "PilotSeam": [
+      "TensorWightman.Reflection"
+    ],
+    "PilotSeries": [
+      "TensorWightman.Boosts"
+    ],
+    "PilotShift": [
+      "TensorWightman.EuclideanShift",
+      "TensorWightman.Polarization"
+    ],
+    "PilotSpacetime": [
+      "TensorWightman.Fields"
+    ],
+    "PilotSpectral": [
+      "TensorWightman.Fourier"
+    ],
+    "PilotStressVector": [
+      "TensorWightman.Translation",
+      "TensorWightman.SpectralLimits"
+    ],
+    "PilotSuffix": [
+      "TensorWightman.Support"
+    ],
+    "PilotSupport": [
+      "TensorWightman.Support"
+    ],
+    "PilotTensorTest": [
+      "TensorWightman.TensorProduct"
+    ],
+    "PilotTube": [
+      "TensorWightman.Tests"
+    ],
+    "PilotVector": [
+      "TensorWightman.Translation"
+    ],
+    "PilotWResult": [
+      "TensorWightman.Fields"
+    ],
+    "PilotWedge": [
+      "TensorWightman.Tests"
+    ],
+    "PilotWightman": [
+      "TensorWightman.Fields"
+    ],
+    "PilotWordBoost": [
+      "TensorWightman.Polarization"
+    ],
+    "PilotWords": [
+      "TensorWightman.Kernel"
+    ],
+    "PilotZeroGap": [
+      "TensorWightman.Polarization"
+    ],
+    "Components": [
+      "TensorWightman.Fields"
+    ],
+    "Cutoff": [
+      "TensorWightman.Carriers"
+    ],
+    "DoubleReflection": [
+      "TensorWightman.Tubes"
+    ],
+    "Flux": [
+      "TensorWightman.Fourier"
+    ],
+    "FourierUniqueness": [
+      "TensorWightman.Fourier"
+    ],
+    "Helicity": [
+      "TensorWightman.Fourier"
+    ],
+    "Insertion": [
+      "TensorWightman.Tubes"
+    ],
+    "Intervals": [
+      "TensorWightman.Carriers"
+    ],
+    "KallenLehmann": [
+      "TensorWightman.Translation"
+    ],
+    "MomentumWords": [
+      "TensorWightman.Tubes"
+    ],
+    "Residual": [
+      "TensorWightman.Carriers"
+    ],
+    "Schwartz": [
+      "TensorWightman.Schwartz"
+    ],
+    "SchwartzIntegral": [
+      "TensorWightman.Schwartz",
+      "TensorWightman.Evaluation"
+    ],
+    "Smooth": [
+      "TensorWightman.Fields"
+    ],
+    "SpinGap": [
+      "TensorWightman.Schwartz",
+      "TensorWightman.SpectralMeasure"
+    ],
+    "Surface": [
+      "TensorWightman.Schwartz"
+    ],
+    "TubeTotal": [
+      "TensorWightman.Tubes",
+      "TensorWightman.ReehSchlieder"
+    ],
+    "Vacuum": [
+      "TensorWightman.Carriers"
+    ]
+  }
+}

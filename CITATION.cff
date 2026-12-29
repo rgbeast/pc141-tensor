@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the release of pc141-tensor used in your work."
+type: software
+title: "pc141-tensor"
+version: "0.1.0"
+license: Apache-2.0
+date-released: 2026-12-29
+authors:
+  - family-names: Rubtsov
+    given-names: Grigory I.
+    affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+    orcid: "https://orcid.org/0000-0002-6106-2673"
+repository-code: "https://github.com/rgbeast/pc141-tensor"
+url: "https://github.com/rgbeast/pc141-tensor/releases/tag/v0.1.0"
+keywords:
+  - axiomatic quantum field theory
+  - Wightman distributions
+  - mass gap
+  - stress tensor
+  - spectral theory
+  - formal verification
+  - Lean
+preferred-citation:
+  type: generic
+  title: "A sharp spin-two criterion for the physical mass gap from tensor Wightman data"
+  authors:
+    - family-names: Rubtsov
+      given-names: Grigory I.
+      affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+      orcid: "https://orcid.org/0000-0002-6106-2673"
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/rgbeast/pc141-tensor/releases/download/v0.1.0/paper.pdf"

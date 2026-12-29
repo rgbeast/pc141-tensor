@@ -1,0 +1,121 @@
+\thispagestyle{first}
+\pdfbookmark[0]{Spin two and the physical mass gap}{opening}
+\begingroup
+\raggedright\setlength{\parindent}{0pt}
+{\sffamily\color{teal}\bfseries\small MATHEMATICAL PHYSICS\quad\textperiodcentered\quad DECEMBER 2026\par}
+\vspace{3mm}
+{\sffamily\color{ink}\bfseries\fontsize{23}{27}\selectfont
+A sharp spin-two criterion for the physical\\
+mass gap from tensor Wightman data\par}
+\vspace{4mm}
+{\sffamily\large\bfseries Grigory I. Rubtsov\par}
+{\sffamily\small\color{quiet}Institute for Nuclear Research of the Russian Academy of Sciences\par
+\href{https://orcid.org/0000-0002-6106-2673}{ORCID 0000-0002-6106-2673}\par}
+\vspace{5mm}{\color{rulecolor}\hrule height .6pt}\vspace{4mm}
+\endgroup
+
+\noindent\textbf{Abstract.}
+Suppose a mixed Wightman hierarchy in four dimensions contains a
+symmetric conserved tensor whose local energy charge generates time
+translations on every field. If its timelike spin-two measure vanishes at
+masses in \((0,\delta)\), then the energy spectrum on the vacuum
+complement lies in \([\delta/2,\infty)\). The joint spectral exclusion includes nonzero null momenta.
+We give a Lean proof from scalar-valued distributions on tensor components
+and verify equality for the massive free scalar. The argument constructs
+a spatial resolvent continuation of a transversely truncated flux. Two
+maximum-modulus estimates give the sharp factor.
+
+We also reduce the input needed to apply the theorem. One complex shear
+autocorrelation on an open Euclidean window determines all spin cuts.
+For a prescribed cut, a single joint Schwartz test of this component
+suffices. For finitely many generating components, one continuous linear
+functional of orders two through four detects the stress equations, the
+charge law and that cut together on the Wightman class. The criterion
+passes to a prescribed Wightman limit when each interior cut recurs
+arbitrarily late along with the local laws. These are conditional results
+for \PC{}. Establishing the inputs for a nontrivial physical Yang--Mills
+vacuum remains open.
+
+\section{Aim and scope}\label{sec:aim}
+
+An operator can miss the lightest states in a theory. In a free massive
+scalar theory the stress tensor first sees a pair of particles, while a
+single field creates a particle of half that energy. Why should the
+absence of low masses in just the spin-two part of a stress correlator
+control \emph{every} physical state? The local charge law makes the
+connection. A low-energy word, even one invisible to the stress two-point
+function, has a nonzero energy flux through a separating surface. The
+spin cut controls how that flux can depend on spatial momentum.
+
+\subsection{What the proof establishes}
+
+Write \(m=\inf\Spec\red\) for the lower edge of the Hamiltonian on the
+vacuum complement and \(\Dtwo\) for the lower edge of the spin-two mass
+support. In a nontrivial theory with the local laws we prove
+\begin{equation}\label{eq:edge}
+  0\le m\le \Dtwo\le 2m,\qquad \Spec\red=[m,\infty).
+\end{equation}
+Both edges are attained as support points. There is no assumption of
+an isolated shell, absolute continuity in mass or cyclicity of stress
+insertions alone. Even \(m=0\) is covered. We state a projection version
+that applies to the vacuum-only case as well.
+
+\medskip
+\begingroup
+\small\sffamily
+\newcommand{\guide}[2]{\hyperref[#1]{#2\hfill\pageref*{#1}}}
+\noindent\begin{tabularx}{\textwidth}{@{}X@{\hspace{6mm}}X@{\hspace{6mm}}X@{}}
+\toprule
+\guide{thm:main}{Main theorem} & \guide{thm:row}{One shear function} & \guide{thm:endpoint}{Limits}\\
+\guide{thm:free}{Sharp example} & \guide{thm:linear}{One linear test} & \guide{sec:verification}{Lean verification}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\subsection{Relation to earlier bounds}
+
+Hollenbeck~\cite{holl} formulated the sharp problem, proved a conditional
+bound with coefficient approximately \(0.25285\) and identified the free
+scalar obstruction to exceeding \(1/2\). Zhang and Cui~\cite{zc} reviewed
+the argument, including the tensor reflection signs. Ragin~\cite{rag}
+gave the earlier sharp proof under Hollenbeck's assumptions, using causal
+Fourier completion. The phase argument~\cite{phase} and the earlier
+Stage~I paper~\cite{stage} also obtained the half-edge bound. Stage~I
+used the continuation argument developed below. Its formal proof began
+with extra spectral and Euclidean input. We claim no priority for the
+coefficient or the equality example.
+
+Here the proof in Lean constructs those inputs from mixed Wightman
+distributions and the stated stress, charge and cut conditions. It uses
+the reconstruction theorem of the companion paper~\cite{tw} and treats
+the generator of each cyclic realization. We give the analytic argument
+in Sections~\ref{sec:stress}--\ref{sec:sharp} so that the roles of
+conservation, positivity and charge normalization can be checked
+separately. Section~\ref{sec:edges} proves~\eqref{eq:edge} and describes
+the sharp model.
+
+\subsection{How much information is needed?}
+
+There are three distinct questions. Can two admissible completions
+have different spin cuts? Can a proposed cut be tested directly? Can we
+pass to a limiting theory? Sections~\ref{sec:shear}--\ref{sec:limits}
+answer them under different hypotheses. In particular the three entries
+of a two-component stress correlator reduce to a \emph{single} shear
+autocorrelation by two opposite boosts. One insertion may be fixed.
+Spatial variation of the other insertion matters.
+
+A single Schwartz pairing is a different observation. It integrates a
+joint test in real spacetime and is generally nonlocal. It need not be
+accessible from finitely many Euclidean readings. Section~\ref{sec:obstructions}
+and Appendices~\ref{sec:family}--\ref{sec:count} show how a finite
+list of bounded-time readings can miss an entire interval of physical
+gaps, and quantify one special case. In all low-order criteria the underlying
+hierarchy must have an admissible completion. No assertion that an
+arbitrary fourth-order truncation extends is used.
+
+\lead{Reading the formal proof}
+The green Lean names in each section select the
+\hyperref[sec:index]{source index} or the exact library revision.
+Section~\ref{sec:verification} specifies the checks. The mathematical
+statements distinguish universal implications from the additional input
+needed to apply them to a gauge theory.

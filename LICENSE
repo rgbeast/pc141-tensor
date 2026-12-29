@@ -1,0 +1,42 @@
+pc141-tensor
+============
+
+Copyright 2026 Grigory I. Rubtsov
+
+The following licenses apply to the original materials in this repository
+and to the corresponding files distributed with its releases.
+
+Code (Apache-2.0)
+-----------------
+
+The Lean sources, examples, Python and shell scripts, build and toolchain
+configuration, Git configuration, dependency manifest and code snippets
+in documentation are licensed under the Apache License, Version 2.0.
+
+    LICENSES/Apache-2.0.txt
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Paper, documentation and data (CC BY 4.0)
+-----------------------------------------
+
+The paper and supplement (PDF and LaTeX sources), documentation, work
+log, citation metadata, audit tables and data, provenance records and
+verification reports are licensed under the Creative Commons Attribution
+4.0 International License.
+
+    LICENSES/CC-BY-4.0.txt
+    https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution
+---------------------
+
+Grigory I. Rubtsov, A sharp spin-two criterion for the physical mass
+gap from tensor Wightman data, pc141-tensor, 2026.
+https://github.com/rgbeast/pc141-tensor
+
+Third-party material
+--------------------
+
+Cited works and external dependencies retain their respective licenses.
+The grants above cover only the author's contributions. The license
+texts are reproduced unmodified.

@@ -1,0 +1,188 @@
+\Needspace{10\baselineskip}
+\section{How many heavy masses suffice?}\label{sec:count}
+
+For the additive problem of Lemma~\ref{lem:match} there is a
+quantitative alternative. It gives an exact answer for one shear
+reading. It does not bound the number of masses needed for the
+polynomial problem in Appendix~\ref{sec:family}.
+
+Let \(v:[a,b]\to\R^d\) be continuous, \(a<b\). Let \(C\) be its image
+and \(L=\spanof(C-C)\), of dimension \(r\ge1\).
+The compact symmetric convex body \(B=\operatorname{conv}(C-C)\)
+is the unit ball of a norm on \(L\). For \(h\in L\) put
+\[
+ \rho=\norm h_B=
+  \sup_{\ell\in L^*,\ \ell\ne0}
+   \frac{|\ell(h)|}{\max_{s,t\in[a,b]}\ell(v(s)-v(t))}.
+\]
+The equality is the dual norm formula. For the masses of
+Proposition~\ref{prop:finite} take \(h=v(\mu)-v(\lambda)\) and
+use a closed heavy interval above \(\mu\). Analyticity and
+continuity at zero give \(h\in L\) by the same annihilator
+argument as in Lemma~\ref{lem:match}.
+
+\begin{theorem}[Difference of two equal-weight sums]\label{thm:count}
+For every integer \(k>\rho+r-1\) there are two strictly increasing
+lists \(x_1,\ldots,x_k\) and \(y_1,\ldots,y_k\) in \((a,b)\) such that
+\[
+                    \sum_{j=1}^k(v(x_j)-v(y_j))=h .
+\]
+The lists may share entries. Even allowing repeated masses,
+\(k\ge\rho\) is necessary.
+\end{theorem}
+
+\begin{proof}
+Necessity is the triangle inequality. We adapt the topological
+design argument of Kane~\cite{kane}. Fix an inner product on \(L\).
+For a Euclidean unit vector \(u\), let \(\ell_u\) be the functional
+\(\langle u,\cdot\rangle\) divided by its maximum on \(B\).
+It varies continuously and has dual norm one. Choose \(\epsilon>0\)
+with \(k\epsilon<k-r+1-\rho\). Triangulate the unit sphere so
+finely that \(\|\ell_u-\ell_w\|_{B,*}<\epsilon\) for \(u,w\)
+in a common simplex. Radial projection of a subdivided polytope
+boundary suffices. In dimension one use the two endpoints.
+
+At each vertex \(w\) choose maximizers
+\(\ell_w(v(s_w)-v(t_w))=1\). Fix \(c\in[a,b]\).
+Use a path \(\gamma_w\) in the parameter square from \((c,c)\)
+to \((t_w,t_w)\) along the diagonal, then straight to \((s_w,t_w)\).
+For \(D(s,t)=v(s)-v(t)\) we have \(\ell_w(D)\ge0\) throughout this
+path, because \(t_w\) minimizes \(\ell_w(v)\). For \(u\) in an
+incident simplex the contribution to \(\ell_u\) is at least
+\(-\epsilon\), and at least \(1-\epsilon\) at the endpoint.
+
+Order all vertices once. Use their barycentric coordinates at \(u\),
+extended by zero, to divide \([0,k]\) consecutively in that order,
+with interval lengths \(k\alpha_w(u)\). For the unit interval
+\([j-1,j]\) let \(p_{jw}\) be its overlap length with the interval
+of \(w\). If \(p_{jw}>1/2\), use \(\gamma_w(2p_{jw}-1)\) as the
+\(j\)-th pair, parametrizing each path on \([0,1]\). Otherwise,
+if no vertex qualifies, use \((c,c)\). The pair is continuous in
+\(u\), even at ties. At most \(r-1\) unit intervals are mixed,
+since at most \(r\) barycentric coordinates are positive.
+In all unmixed intervals the path reaches its endpoint. Thus
+\[
+            \ell_u\left(\sum_j D(x_j,y_j)-h\right)
+                         \ge k-r+1-k\epsilon-\rho>0 .
+\]
+
+Sort each list separately. The sum difference is unchanged and the
+order statistics are continuous. Mix each list with the fixed
+equispaced list \(a+(b-a)j/(k+1)\) using the same small positive
+weight. Both lists are now strictly increasing and interior. Uniform
+continuity preserves the strict lower bound with a smaller positive
+margin. Extend the lists radially to the closed unit ball, interpolating
+linearly from the equispaced list at zero. Their strict inequalities
+persist by convexity. Write \(H\) for the resulting sum difference
+minus \(h\). If it never vanished, the continuous self-map
+\(-H/|H|\) would have a Brouwer fixed point on the sphere. This would
+contradict \(\ell_u(H(u))>0\).
+\end{proof}
+
+\lead{Comparison and worst cases}
+Equal-weight averaging on connected sets has a long history
+\cite{sz,kane}. On the parameter square use the difference map
+\(D\) with mean \(h/k\). Such a probability exists by convexity for
+\(k>\rho\). By symmetry of \(B\), the extremal ratio of the centered
+functions is \(K=(k+\rho)/(k-\rho)\). Thus the sufficient condition
+\(k>(r-1)(K+1)\) of~\cite[Theorem 4]{kane} becomes
+\(k>\rho+2(r-1)\) and allows repetitions. The diagonal part of
+\(\gamma_w\) and the minimizing endpoint control all partial
+contributions and give the bound above. The interior result for
+sums of non-flat continua~\cite{bjj} concerns a different question
+from prescribed displacement and list size.
+
+The integer bound \(\lfloor\rho\rfloor+r\) is attained in the
+worst case even for polynomial curves. Fix an integer \(q\ge0\)
+and \(0<\beta<1/r\). Put \(h=(q+\beta,\beta,\ldots,\beta)\).
+First take a curve that runs from zero to each coordinate unit
+vector and back in turn. Its convex hull is the standard simplex,
+so \(\rho=q+r\beta\), by summing the coordinates and observing
+that \(h/\rho\) lies in the simplex. Each positive-list term can
+contribute positively to just one coordinate by at most one.
+Every negative-list term can only decrease coordinates. At least
+\(q+1\) positive terms are needed for the first coordinate and one
+more for each remaining coordinate. This obstruction persists under
+uniform coordinate error \(\eta\) if \(2(q+r)\eta<\beta\).
+Approximate the curve by vector polynomials. The widths converge
+uniformly on the unit sphere to a function of positive minimum, so
+the dimension and \(\lfloor\rho\rfloor=q\) persist. If a light
+difference is required, first extend continuously to \([0,b]\)
+with values \(0,h\) at \(\lambda,\mu<a\), and correct the two
+approximation errors by affine interpolation. These corrections
+tend uniformly to zero. The example concerns general additive
+curves. It gives no lower bound for an arbitrary physical list.
+
+\lead{One shear observation}
+For a single species the connected autocorrelation of \(T_{12}\)
+at Euclidean time separation \(R>0\) on the time axis is
+\[
+ S_m(R)=\big(-G'_m(R)/R\big)^2,\qquad
+ -G'_m(R)/R=\frac1{32\pi^2}\int_0^\infty
+                  t^{-3}e^{-m^2t-R^2/(4t)}\,\dd t .
+\]
+Indeed Wick contraction pairs the two different spatial derivatives
+with their own directions. The cross derivative of a radial
+function vanishes on this axis~\cite{titov}. The integral shows
+strict decrease with \(m\ge0\). For \(0\le\lambda<\mu<a<b\)
+and heavy masses in \((a,b)\), the exact minimum number of heavy
+species on each side needed to match this one reading is
+\[
+          k_{\min}=1+\left\lfloor
+           \frac{S_\lambda(R)-S_\mu(R)}{S_a(R)-S_b(R)}
+                              \right\rfloor .
+\]
+Each pair contributes strictly less than one full width in absolute
+value because the interval is open. The converse is
+Theorem~\ref{thm:count} with \(r=1\). The total number of scalar
+masses includes the one additional light species.
+
+For example, fix \(\mu/a=3/4\) and \(b/a=2\).
+The entries below count heavy species in \emph{each} of the two
+models, separately for each time. In particular a single late
+measurement can be expensive to match even though it does not
+determine the gap.
+
+\begin{center}
+\input{shear-table.tex}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\shearTable
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For the calculation put \(z=mR\). By the integral representation
+of \(K_2\)~\cite{dlmf},
+\[
+      16\pi^4R^8 S_m(R)=(z^2 K_2(z))^2,\qquad
+                     \lim_{z\downarrow0}z^2 K_2(z)=2 .
+\]
+The script \src{paper/shear_table.py} encloses each ratio in rational
+bounds giving the same integer part. For \(1/2\le z\le16\) it uses
+the integer-order series~\cite{dlmf}
+\[
+ z^2 K_2(z)=2-\frac{z^2}{2}+
+ \sum_{j\ge0}\frac{z^4(z^2/4)^j}{4j!(j+2)!}
+ \left(\frac{H_j+H_{j+2}}{2}-\gamma-\log(z/2)\right)
+\]
+with harmonic numbers \(H_j\) and Euler's constant \(\gamma\).
+For \(j\ge64\) replace the bracket by the absolute majorant \(j+6\).
+Successive majorants have ratio below \(1/2\). The script bounds
+logarithms by the series for the inverse hyperbolic tangent with
+geometric tail, and uses the digamma expansion at \(256\) with the
+first omitted term bound for \(\gamma\)~\cite{dlmf}.
+
+Finally let \(\rho_R\) denote the ratio in the formula for \(k_{\min}\).
+For fixed masses and \(R\to\infty\), the leading term
+\(K_2(z)\sim\sqrt{\pi/(2z)}e^{-z}\) gives
+\[
+  \rho_R\sim
+  \begin{cases}
+       (\lambda/a)^3 e^{2(a-\lambda)R},&\lambda>0,\\
+       8e^{2aR}/(\pi(aR)^3),&\lambda=0 .
+  \end{cases}
+\]
+This growth concerns the specified class of free multiplets with
+unit stress weights. It gives no count of physical states in an
+interacting gauge theory.

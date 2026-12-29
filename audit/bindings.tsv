@@ -1,0 +1,260 @@
+mode	module	namespace	names
+abbrev	ClustBumps	SpinGap.Pilot.Cluster	Determines
+abbrev	ClustCompatible	SpinGap.Pilot.Cluster	Compatible
+abbrev	ClustGeometry	SpinGap.Pilot.Cluster	Escapes
+abbrev	ClustInput	SpinGap.Pilot.Cluster	Basic
+abbrev	ClustSystem	SpinGap.Pilot.Cluster	WordSystem
+abbrev	ClustUnique	SpinGap.Pilot.Cluster.WordSystem	Simple
+abbrev	LawCluster	SpinGap.Pilot.Last	Clusters
+abbrev	LawComplex	SpinGap.Pilot.Last.Bochner.Regular	lawMeasure
+abbrev	LawFunctional	SpinGap.Pilot.Last.Bochner	Regular
+abbrev	LawJoint	SpinGap.Pilot.Last	ScalarLaws
+abbrev	LawJoint	SpinGap.Pilot.Last.ScalarLaws	joint
+abbrev	LawRegularize	SpinGap.Pilot.Last.Bochner	Positive
+abbrev	LawSpectrum	SpinGap.Pilot.Last	VacuumTests
+abbrev	LawSpectrum	SpinGap.Pilot.Last.VacuumTests	data
+abbrev	LawTotal	SpinGap.Pilot.Last	Total
+abbrev	LawWave	SpinGap.Pilot.Last	Law
+abbrev	MultiCompactStress	SpinGap.Pilot.Wightman.FieldsOn	Components
+abbrev	MultiCompactStress	SpinGap.Pilot.Wightman.FieldsOn.Components	family
+abbrev	MultiDomain	SpinGap.Pilot.Wightman	FieldsOn
+abbrev	MultiTilt	SpinGap.Pilot.Multi	Free Tilt
+abbrev	MultiWeak	SpinGap.Pilot.Wightman.FieldsOn	system
+abbrev	PilotAdapter	SpinGap.Pilot.Last	Data Joint Motion
+abbrev	PilotCyclic	SpinGap.Pilot.PVM	Family
+abbrev	PilotFamily	SpinGap.Pilot.Wightman.System	Generators
+abbrev	PilotLabels	SpinGap.Pilot.Wightman	Multiplet
+abbrev	PilotNullProjection	SpinGap.Pilot.Null	F
+abbrev	PilotSpectral	SpinGap.Pilot	Action PVM
+abbrev	PilotWightman	SpinGap.Pilot.Wightman	System
+abbrev	ReconAction	SpinGap.Pilot.Reconstruction.Functionals	Covariant
+abbrev	ReconCanonical	SpinGap.Pilot.Reconstruction.Functionals	components observables physical
+abbrev	ReconGram	SpinGap.Pilot.Reconstruction	KernelPositive
+abbrev	ReconGram	SpinGap.Pilot.Reconstruction.KernelPositive	core
+abbrev	ReconHilbert	SpinGap.Pilot.Reconstruction	Cyclic Realization
+abbrev	ReconHilbert	SpinGap.Pilot.Reconstruction.KernelPositive	realize
+abbrev	ReconHilbert	SpinGap.Pilot.Reconstruction.Realization	vectors
+abbrev	ReconMotion	SpinGap.Pilot.Reconstruction.Cyclic	motion
+abbrev	ReconOriginal	SpinGap.Pilot.Reconstruction.Original	functionals realization
+abbrev	ReconSpectrum	SpinGap.Pilot.Reconstruction	Conditions
+abbrev	ReconSpectrum	SpinGap.Pilot.Reconstruction.Cyclic	data
+abbrev	ReconStress	SpinGap.Pilot.Reconstruction.Cyclic	components
+abbrev	ReconSystem	SpinGap.Pilot.Reconstruction.Cyclic	fields
+abbrev	ReconWords	SpinGap.Pilot.Reconstruction	Functionals
+abbrev	ReconWords	SpinGap.Pilot.Reconstruction.Functionals	Local space
+abbrev	ReehHalf	SpinGap.Pilot.Reeh	Hol
+abbrev	ReehSpectrum	SpinGap.Pilot.Reeh	Spectrum
+abbrev	ReehTrace	SpinGap.Pilot.Reeh	Approximable
+abbrev	ReehWaveTest	SpinGap.Pilot.Reeh	WaveTest
+abbrev	Vacuum	SpinGap.Vacuum	State
+delegate	ClustAgreement	SpinGap.Pilot.Cluster.Compatible	identify_word only_map original_field original_generator original_group original_projection
+delegate	ClustAll	SpinGap.Pilot.Cluster.WordSystem	limit
+delegate	ClustAtom	SpinGap.Pilot.Cluster	fixed_limit vacuum_cut
+delegate	ClustAverage	SpinGap.Pilot.Cluster	average_limit
+delegate	ClustBumps	SpinGap.Pilot.Cluster	convolution_apply convolution_swap samples_countable samples_determine samples_shape smooth_limit_test
+delegate	ClustCompatible	SpinGap.Pilot.Cluster.Compatible	invariant
+delegate	ClustCriteria	SpinGap.Pilot.Cluster	sampled_conditions
+delegate	ClustCriteria	SpinGap.Pilot.Cluster.Determines	checks
+delegate	ClustDensity	SpinGap.Pilot.Cluster	span_extend vary_continuous
+delegate	ClustDiagonal	SpinGap.Pilot.Cluster.Determines	diagonal
+delegate	ClustDiagonal	SpinGap.Pilot.Cluster.WordSystem	sampled_iff
+delegate	ClustExchange	SpinGap.Pilot.Cluster	smooth_limit
+delegate	ClustFilter	SpinGap.Pilot.Cluster	direct reversed
+delegate	ClustFocus	SpinGap.Pilot.Cluster	off_origin positive_tests
+delegate	ClustGeometry	SpinGap.Pilot.Cluster	ray_escapes
+delegate	ClustGeometry	SpinGap.Pilot.Cluster.Escapes	separate
+delegate	ClustInput	SpinGap.Pilot.Cluster.Basic	cluster equivalent
+delegate	ClustMain	SpinGap.Pilot.Cluster	sampled_limit
+delegate	ClustOriginal	SpinGap.Pilot.Cluster	original_limit original_mean original_sequence original_words
+delegate	ClustSample	SpinGap.Pilot.Cluster.Determines	annihilates words
+delegate	ClustSystem	SpinGap.Pilot.Cluster.WordSystem	compact_limit exchange regular
+delegate	ClustTests	SpinGap.Pilot.Cluster.WordSystem	all_sequences mean_iff some_iff sparse_iff
+delegate	ClustUniform	SpinGap.Pilot.Cluster	uniform
+delegate	ClustUnique	SpinGap.Pilot.Cluster.WordSystem	diagonal_iff factorization
+delegate	ClustWords	SpinGap.Pilot.Cluster	swap_blocks
+delegate	LawAverage	SpinGap.Pilot.Last.Bochner.Regular	average_limit
+delegate	LawBochner	SpinGap.Pilot.Last.Bochner.Regular	bochner
+delegate	LawCluster	SpinGap.Pilot.Last.Clusters	unique
+delegate	LawComplex	SpinGap.Pilot.Last.Bochner.Regular	compact_eval
+delegate	LawContent	SpinGap.Pilot.Last.Bochner.Positive	add_disjoint
+delegate	LawCut	SpinGap.Pilot.Last.Law	cross_wave
+delegate	LawCyclic	SpinGap.Pilot.Last	gram_embed modes_total
+delegate	LawData	SpinGap.Pilot.Last.ScalarLaws	canonical
+delegate	LawFourier	SpinGap.Pilot.Last	weighted_eq weighted_inversion
+delegate	LawJoint	SpinGap.Pilot.Last.ScalarLaws	law multiply
+delegate	LawMixed	SpinGap.Pilot.Last.Law	mixed_zero
+delegate	LawPositive	SpinGap.Pilot.Last.Bochner.Regular	square
+delegate	LawRegularize	SpinGap.Pilot.Last.Bochner.Regular	positive
+delegate	LawRepresent	SpinGap.Pilot.Last.Bochner.Positive	represents
+delegate	LawRestricted	SpinGap.Pilot.Last.Law	cut_inter restricted
+delegate	LawSpectrum	SpinGap.Pilot.Last.VacuumTests	excluded unique_measure
+delegate	LawSum	SpinGap.Pilot.Last.Law	cut_sum
+delegate	LawSupport	SpinGap.Pilot.Last.Bochner.Regular	spectral_zero_iff
+delegate	LawTotal	SpinGap.Pilot.Last.Total	regular
+delegate	LawTransform	SpinGap.Pilot.Last.Bochner	correlation
+delegate	MultiBoundary	SpinGap.Pilot.Multi	free_overlap weak_word
+delegate	MultiMatch	SpinGap.Pilot.Wightman.Multiplet	charts_agree schwinger_analytic
+delegate	MultiRotation	SpinGap.Pilot.Wightman.Multiplet	schwinger_rotate
+delegate	MultiState	SpinGap.Pilot.Wightman.Multiplet	os_gram
+delegate	MultiWeak	SpinGap.Pilot.Wightman.FieldsOn	same_words separated strong
+delegate	PilotFamily	SpinGap.Pilot.Wightman.System	support
+delegate	PilotFamily	SpinGap.Pilot.Wightman.System.Generators	patch_total
+delegate	PilotGramWords	SpinGap.Pilot.Wightman.Multiplet	overlap space_positive time_positive
+delegate	PilotGramWords	SpinGap.Pilot.Wightman.System	gram
+delegate	PilotOrdered	SpinGap.Pilot.Wightman.System	holomorphic
+delegate	PilotOrderedRotation	SpinGap.Pilot.Wightman.Multiplet	quarter
+delegate	ReconAction	SpinGap.Pilot.Reconstruction.Functionals.Covariant	gram
+delegate	ReconAgreement	SpinGap.Pilot.Reconstruction.Original	fields_agree forward generator_agrees projections_agree
+delegate	ReconCanonical	SpinGap.Pilot.Reconstruction.Functionals	recovers
+delegate	ReconDomain	SpinGap.Pilot.Reconstruction.Cyclic	implement operator_read
+delegate	ReconExcited	SpinGap.Pilot.Reconstruction.Cyclic	excited
+delegate	ReconFields	SpinGap.Pilot.Reconstruction.Cyclic	adjoint locality recover
+delegate	ReconGram	SpinGap.Pilot.Reconstruction.KernelPositive	hermitian
+delegate	ReconHilbert	SpinGap.Pilot.Reconstruction	singles_total
+delegate	ReconHilbert	SpinGap.Pilot.Reconstruction.KernelPositive	exists_cyclic
+delegate	ReconMotion	SpinGap.Pilot.Reconstruction.Cyclic	implements onto
+delegate	ReconOriginal	SpinGap.Pilot.Reconstruction.Original	positive
+delegate	ReconSpectrum	SpinGap.Pilot.Reconstruction.Cyclic	tests
+delegate	ReconSystem	SpinGap.Pilot.Reconstruction.Cyclic	covariance vacuum_words
+delegate	ReconTranslation	SpinGap.Pilot.Reconstruction	shift_continuous shift_value
+delegate	ReconTranslation	SpinGap.Pilot.Reconstruction.Functionals	continuous_block
+delegate	ReconTransport	SpinGap.Pilot.Reconstruction.Cyclic	intertwines_generator intertwines_projection transport_graph
+delegate	ReconUnique	SpinGap.Pilot.Reconstruction.Cyclic	intertwines_field intertwines_motion unitary
+delegate	ReconWords	SpinGap.Pilot.Reconstruction.Functionals	adjoint at_slot tempered
+delegate	ReehBaire	SpinGap.Pilot.Reeh	local_growth moving_test
+delegate	ReehCyclic	SpinGap.Pilot.Reeh.Spectrum	reeh_schlieder separates unrestricted
+delegate	ReehDecay	SpinGap.Pilot.Reeh	reduce_small
+delegate	ReehDetect	SpinGap.Pilot.Reeh	integrate_response
+delegate	ReehDetect	SpinGap.Pilot.Reeh.WaveTest	detect
+delegate	ReehExterior	SpinGap.Pilot.Reeh	common_exterior
+delegate	ReehHalf	SpinGap.Pilot.Reeh.Hol	maximum
+delegate	ReehLaplace	SpinGap.Pilot.Reeh	laplace_hol
+delegate	ReehMotion	SpinGap.Pilot.Reeh	cones_span word_growth
+delegate	ReehMotion	SpinGap.Pilot.Reeh.Spectrum	propagates unique
+delegate	ReehOne	SpinGap.Pilot.Reeh	one_global one_local
+delegate	ReehPeak	SpinGap.Pilot.Reeh	peak_inside peak_outside
+delegate	ReehPieces	SpinGap.Pilot.Reeh	piece_wave
+delegate	ReehResponse	SpinGap.Pilot.Reeh	response_center response_convolution
+delegate	ReehSample	SpinGap.Pilot.Reeh	countable_selected
+delegate	ReehSample	SpinGap.Pilot.Reeh.Spectrum	excited sampled_total
+delegate	ReehSeparate	SpinGap.Pilot.Reeh	square_iff verification
+delegate	ReehSeparate	SpinGap.Pilot.Reeh.Spectrum	separating square_test
+delegate	ReehSeries	SpinGap.Pilot.Reeh	series_apply term_summable
+delegate	ReehSpectrum	SpinGap.Pilot.Reeh.Spectrum	analytic
+delegate	ReehTests	SpinGap.Pilot.Reeh	local_determine
+delegate	ReehTrace	SpinGap.Pilot.Reeh.Approximable	unique
+delegate	ReehVector	SpinGap.Pilot.Reeh	line_unique
+delegate	ReehWaveTest	SpinGap.Pilot.Reeh	combined_response wave_test
+instance	LawTests	SpinGap.Pilot.Last.Bochner.D	instCoeFunForallH4Real
+member	ClustAgreement	SpinGap.Pilot.Cluster.Compatible	all_motion
+member	ClustAll	SpinGap.Pilot.Cluster.WordSystem	P applied right
+member	ClustCompatible	SpinGap.Pilot.Cluster.Compatible	adjoint boost_image boost_labels components conditions covariance labels
+member	ClustCriteria	SpinGap.Pilot.Cluster.WordSystem	test_iff
+member	ClustGeometry	SpinGap.Pilot.Cluster.Escapes	uniform
+member	ClustInput	SpinGap.Pilot.Cluster.Basic	conditions covariant forward locality mean_iff sparse_iff system
+member	ClustSample	SpinGap.Pilot.Cluster.Determines	insert
+member	ClustSystem	SpinGap.Pilot.Cluster.WordSystem	coefficient fixes forward locality support translate
+member	ClustTests	SpinGap.Pilot.Cluster.WordSystem	equivalent
+member	ClustUnique	SpinGap.Pilot.Cluster.WordSystem	fixes_vacuum only_if projection projects_fixed self
+member	Insertion	SpinGap.Insertion.Bump	K compact pos δ
+member	LawBochner	SpinGap.Pilot.Last.Bochner.Regular	mode_limit total_bound
+member	LawBounds	SpinGap.Pilot.Last.Bochner.Positive	compact_bound comparison content_eq finiteOnCompacts measure on_open open_bound
+member	LawCluster	SpinGap.Pilot.Last.Clusters	fixed_pair linear
+member	LawComplex	SpinGap.Pilot.Last.Bochner.Regular	compact_real finite_compacts
+member	LawContent	SpinGap.Pilot.Last.Bochner.Positive	content cost_le cost_mono cost_nonneg subadd
+member	LawCut	SpinGap.Pilot.Last.Law	cross cross_int cross_reversed cross_reversed_int cross_set cut cut_diag cut_norm cut_wave symmetric
+member	LawCyclic	SpinGap.Pilot.Last.Law	W apply_mode isometry
+member	LawData	SpinGap.Pilot.Last.Law	atom
+member	LawData	SpinGap.Pilot.Last.ScalarLaws	mass
+member	LawFunctional	SpinGap.Pilot.Last.Bochner.Regular	add coefficient_cont integrable orbit_cont vector_int
+member	LawJoint	SpinGap.Pilot.Last.ScalarLaws	P P_apply P_law contract filterMap finite μ
+member	LawPositive	SpinGap.Pilot.Last.Bochner.Regular	double_integrable vector_inner
+member	LawProbe	SpinGap.Pilot.Wightman.FieldsOn	translated
+member	LawRegularize	SpinGap.Pilot.Last.Bochner.Positive	mono
+member	LawRegularize	SpinGap.Pilot.Last.Bochner.Regular	L real_value
+member	LawRepresent	SpinGap.Pilot.Last.Bochner.Positive	represents_nonneg
+member	LawRestricted	SpinGap.Pilot.Last.Law	cross_translate cut_empty cut_univ cut_wave_right
+member	LawSpectrum	SpinGap.Pilot.Last.VacuumTests	absent cluster continuous fixes forward regular scalar total vanishing
+member	LawSupport	SpinGap.Pilot.Last.Bochner.Regular	spectral_zero
+member	LawTotal	SpinGap.Pilot.Last.Motion	shift_dist shift_norm
+member	LawTotal	SpinGap.Pilot.Last.Total	annihilates test
+member	LawWave	SpinGap.Pilot.Last.Law	gram unique
+member	LawWave	SpinGap.Pilot.Last.Motion	move_shift shift shift_add shift_zero
+member	MomentumWords	SpinGap.Cone.Family	I cyclic fields length mk support
+member	MultiApprox	SpinGap.Pilot.Wightman.Multiplet	Approx StrictState approximate approximate_gram doubled_cont evaluate_cont norm_limit strict_gram
+member	MultiCompactStress	SpinGap.Pilot.Wightman.FieldsOn.Components	C fixed hermitian real span
+member	MultiConfig	SpinGap.Pilot.Wightman.Multiplet	evaluate evaluate_add evaluate_pack evaluate_translate gram_config independent_indexing
+member	MultiContinuation	SpinGap.Pilot.Multi.Tilt	Matches Regular base_cont base_zero edge edge_cont edge_germ edge_identify edge_scaled edge_to_real propagate real_germ regular_open sharp_limit sheet_split simultaneous
+member	MultiDomain	SpinGap.Pilot.Wightman.FieldsOn	adjoint adjointLabel core core_field core_invariant core_le core_span covariance cyclic cyclicWord domain eq_in field fixes in_core induction_core insert insert_cyclic invariant locality omega_core onLabels onTests poly_restricted polynomial pullback restrict_eq restricted restrictedAt restrictedOne restricted_coe tempered transform_poly transformed vacuum
+member	MultiMatch	SpinGap.Pilot.Multi.Tilt	orient
+member	MultiMatch	SpinGap.Pilot.Wightman.Multiplet	atlas_exists chart chart_free chart_matches chart_same_order restore_labels schwinger schwinger_at schwinger_chart schwinger_cont schwinger_ordered schwinger_perm schwinger_space schwinger_time schwinger_translate
+member	MultiMirror	SpinGap.Pilot.Wightman.Multiplet	across axisState axis_gram evaluate_orient
+member	MultiProbe	SpinGap.Pilot.Wightman.FieldsOn	null_projection
+member	MultiRotation	SpinGap.Pilot.Multi.Tilt	project_spread spread spread_cont spread_inj spread_tendsto spread_zero
+member	MultiRotation	SpinGap.Pilot.Wightman.Multiplet	schwinger_multiple schwinger_small schwinger_tilt turned_ordered turned_sorted
+member	MultiSeam	SpinGap.Pilot.Wightman.Multiplet	gram_time
+member	MultiState	SpinGap.Pilot.Wightman.Multiplet	empty_point eval_reflect os os_cont os_empty os_limit_gram os_pack os_strict os_tends upper_empty vacuum_eval
+member	MultiTilt	SpinGap.Pilot.Multi.Free	solve
+member	MultiTilt	SpinGap.Pilot.Multi.Tilt	axis bound chamber chamber_shift dummy dummy_project injective move move_eq open_chamber project project_eq ready sheet sheet_add sheet_analytic sheet_cont sheet_line sheet_pos sheet_shift sine sorted tangent turn turned_ready θ
+member	MultiWeak	SpinGap.Pilot.Wightman.FieldsOn	adjointList atField core_adjoint move_left one_poly product_limit same_vector truncateTest truncate_limit truncate_support two_poly weak
+member	PilotAdapter	SpinGap.Pilot.Last.Data	J M o positiveEnergy spectral spectralRepresentation uniqueVacuum vacuumInvariant
+member	PilotAdapter	SpinGap.Pilot.Last.Joint	countablyAdditive diagonal diagonalIdentity empty finite intersection projection pvm selfAdjoint univ
+member	PilotAdapter	SpinGap.Pilot.Last.Motion	G action composition coordinates mul onStates productCoordinates pureTranslation translationCoordinates unitary
+member	PilotAdjoint	SpinGap.Pilot.Wightman.System	adjoint_kernel combine conjugate cross crossForm empty_letters glued glued_apply glued_element reflected reflected_apply reflected_smear sharp stitch
+member	PilotBilinear	SpinGap.Pilot.Tests.Pairing	A first mk
+member	PilotCriterion	SpinGap.Pilot.Spectral	A P coefficients invariant o positive unique
+member	PilotCyclic	SpinGap.Pilot.PVM	Apart Independent cyclic move orth restrict_pair self
+member	PilotCyclic	SpinGap.Pilot.PVM.Family	L X base fibre gram includeAt include_disjoint include_rect measurable measurable_iff measurable_include measure momentum orth rect rect_inter rect_lt rect_meas rect_measure test test_ae test_total total
+member	PilotFactor	SpinGap.Pilot.Wightman.System	factor factor_germ joined scalar_split
+member	PilotFamily	SpinGap.Pilot.Wightman.System	allOrdered distribution flip flip_flip lower on_products spectral
+member	PilotFamily	SpinGap.Pilot.Wightman.System.Generators	J accepts contains cyclic family fixed label push_label reach span start translation values
+member	PilotGaps	SpinGap.Pilot.Wightman.System	Labels covers cyclicValue momentum on_elements total
+member	PilotGram	SpinGap.Pilot.PVM.Family	Generator U U_apply coord coord_total equivalent ket ket_total
+member	PilotGramWords	SpinGap.Pilot.Wightman.Multiplet	beyond labels reflected reorient reoriented rotate_positive space spaceReading spaceReflected spaceState state time
+member	PilotGramWords	SpinGap.Pilot.Wightman.System	independent initial_value positionTest position_germ positionsAtZero push_expected stitch_germ zero_carrier zero_cont
+member	PilotLabels	SpinGap.Pilot.Wightman.Multiplet	C boost_contract complex_curve fixed hermitian real
+member	PilotLabels	SpinGap.Pilot.Wightman.System	changes expanded linear_slot multi
+member	PilotLeading	SpinGap.Pilot.Wightman.System	all_dual block_translation leading leading_law lift_elements mod_apply mod_element modulate temperate translated_element
+member	PilotMultiplier	SpinGap.Pilot.PVM.Family	char_norm energy exists_mult mem_mult translate
+member	PilotOrdered	SpinGap.Pilot.Wightman.System	analytic average point
+member	PilotOrderedRotation	SpinGap.Pilot.Wightman.Multiplet	adj_contract adj_label amplitude analytic generators label label_basis multiplier multiplier_apply phase phase_ne reading real_labels rotate wick_weight
+member	PilotProducts	SpinGap.Pilot.Wightman.System	cons continuous_word empty letters ordered
+member	PilotProducts	SpinGap.Pilot.Wightman.System.Prefix	act pair star
+member	PilotProjection	SpinGap.Pilot.PVM.Family	density eval_test law measurable_ψ norm pair projection scalar_projection square supported weighted zero_measure ψ
+member	PilotShift	SpinGap.Pilot.Wightman.System	amplitudeHead delta head_formula positive_prepend prepend
+member	PilotSpectral	SpinGap.Pilot.Action	G Represents T U at_zero faithful full inner iso lin_prod lin_trans linear linear_boost mul product pureBoost pureExists shift shift_boost shift_prod shift_trans trans unitary
+member	PilotSpectral	SpinGap.Pilot.PVM	P additive adjoint diag empty finite inter univ μ
+member	PilotSuffix	SpinGap.Pilot.Wightman.System	Fixed char_comm shifted suffix sum_phase test_translate translate_letters
+member	PilotSupport	SpinGap.Pilot.Wightman.System	causal_support filter_formula gap_filter gap_support key matrix pick pure_key shift_apply smooth
+member	PilotVector	SpinGap.Pilot.PVM	Positive
+member	PilotVector	SpinGap.Pilot.PVM.Family	amplitude averaged char_meas ket_expand mixed_integral mult_eq multiply psi_zero rect_int value
+member	PilotWightman	SpinGap.Pilot.Wightman.System	adjoint adjointLabel covariance cyclic dense domain field fixes invariant locality onLabels onTests pullback tempered tests vacuum vec Ω
+member	PilotWordBoost	SpinGap.Pilot.Wightman.System	boostG boost_distribution boost_letters boost_test boost_vacuum ext_tests scalar step step_elementary step_gaps sums_boost transform
+member	PilotWords	SpinGap.Pilot.Wightman.System	adj_continuous onto positions product wordMap
+member	PilotWords	SpinGap.Pilot.Wightman.System.WordMap	map separated
+member	PilotZeroGap	SpinGap.Pilot.Wightman.System	elementary_pin expected heat_zero pin pin_apply reset reset_causal reset_continuous slice_eq vacuum_leading vacuum_pin vacuum_zero zero_future zero_total
+member	ReconAction	SpinGap.Pilot.Reconstruction.Functionals.Covariant	adjoint dagger_act invariant
+member	ReconCanonical	SpinGap.Pilot.Reconstruction.Functionals	Hilbert
+member	ReconDomain	SpinGap.Pilot.Reconstruction.Cyclic	by_matrix check domain element induction on_elements operator operator_element test value
+member	ReconExcited	SpinGap.Pilot.Reconstruction.Cyclic	projection_iff vacuum_value
+member	ReconExcited	SpinGap.Pilot.Reconstruction.Functionals	Excited
+member	ReconFields	SpinGap.Pilot.Reconstruction.Cyclic	act field insert insert_element insert_read product smeared
+member	ReconHilbert	SpinGap.Pilot.Reconstruction.Cyclic	gram ket total
+member	ReconHilbert	SpinGap.Pilot.Reconstruction.Realization	Space complete group inner
+member	ReconMotion	SpinGap.Pilot.Reconstruction.Cyclic	action action_apply coefficient comp fixes identity norm translate unit_norm vacuum
+member	ReconSpectrum	SpinGap.Pilot.Reconstruction.Conditions	cluster covariant forward locality
+member	ReconSpectrum	SpinGap.Pilot.Reconstruction.Cyclic	cluster coefficient_eq positive_energy state_unique strong_translation
+member	ReconStress	SpinGap.Pilot.Reconstruction.Components	C boosts hermitian span
+member	ReconSystem	SpinGap.Pilot.Reconstruction.Cyclic	boost invariant polynomial rotate rotate_element translations
+member	ReconTranslation	SpinGap.Pilot.Reconstruction.Functionals	coefficient continuous_coefficient
+member	ReconTransport	SpinGap.Pilot.Reconstruction.Cyclic	same_coefficient same_law
+member	ReconUnique	SpinGap.Pilot.Reconstruction.Cyclic	agrees identify identify_inverse identify_mem identify_vacuum identify_word intertwines_shift transport transport_element
+member	ReconWords	SpinGap.Pilot.Reconstruction.Functionals	A W hermitian involution kernel move normalized positive reverse_move slot slots
+member	ReehCyclic	SpinGap.Pilot.Reeh.Spectrum	next one translate
+member	ReehDecay	SpinGap.Pilot.Reeh.Hol	reduce
+member	ReehDetect	SpinGap.Pilot.Reeh.WaveTest	convolution_zero
+member	ReehHalf	SpinGap.Pilot.Reeh.Hol	cont diff on_boundary sub
+member	ReehSpectrum	SpinGap.Pilot.Reeh.Spectrum	dense forward move paired projected
+member	ReehWaveTest	SpinGap.Pilot.Reeh.WaveTest	evenResponse inside nonneg positive real unit
+member	Vacuum	SpinGap.Vacuum.State	P Q fix normalized orthogonal project symmetric unit Ω
+member	WardMatrix	SpinGap.Pilot.Wightman.FieldsOn	vacuumWord

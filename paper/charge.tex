@@ -1,0 +1,253 @@
+\Needspace{8\baselineskip}
+\section{From local charges to an energy flux}\label{sec:charge}
+
+The proof needs the \emph{same} stress insertion in two quantizations.
+We first derive the flux identity in ordinary time and specify exactly
+which part will be used. Compare the local-current framework
+of~\cite{krs} and the compact energy charge of Verch~\cite{verch}.
+Here a gap is a conclusion.
+
+\subsection{Domains and the choice of charge}
+
+Matrix elements of~\eqref{eq:charge} between polynomial vectors determine
+the commutator on that core. If it is required on a larger common
+invariant domain, move its formal adjoint, including conjugation of
+\(i\), onto polynomial vectors and use density again. The same reasoning
+applies to~\eqref{eq:equations}. This avoids passing a limit through any
+unbounded field.
+
+For a fixed plateau two short time smearings of integral one differ by
+the derivative of a smooth compact primitive. Conservation converts the
+charge difference into currents smeared against spatial derivatives
+of the plateau. These derivatives vanish in the ball. Shrink the
+neighborhood of the field so that its support is spacelike to the
+exterior throughout the compact time interval of the primitive. The
+difference then commutes with the field. To change the plateau, first
+pass to a short time test lying strictly inside both radii. The spatial
+difference again commutes by locality. This also proves compatibility
+for finite linear combinations of labels by intersecting finitely many
+neighborhoods. The resulting assertion is local and requires no common
+radius over an infinite label set.
+
+\formal{\lean{WardUniform}{CompactStress.one_test_iff},
+\lean{WardVacuum}{scalar_charge_iff}, \lean{WardVacuum}{scalar_generators}.}
+
+\subsection{One Euclidean section for both directions}\label{sec:section}
+
+Use successive spacetime differences, including the first displacement
+from the origin for vacuum vectors. The momentum conjugate to a gap is
+the suffix sum in (W5). For positive Euclidean gaps the continuation
+multiplies by \(\exp(-\sum \tau_j p_j^0)\) with spatial characters.
+On each compact subcone of the tube these multipliers and their
+parameter derivatives admit Schwartz extensions. One multiplies by a smooth
+cutoff equal to one near the product of forward cones and zero outside
+a fixed thickening. Polynomial growth of the derivatives is absorbed by
+strict forward damping. The doubled vacuum distribution bounds the
+squared norm of a word vector, so the same argument continues vectors.
+In particular an ordered Euclidean word \(F\) strictly above the plane
+has a vector \(\psi_F\), and
+\begin{equation}\label{eq:gram}
+       S(\Theta F,\tau_s G)=\ip{\psi_F}{e^{-sH}\psi_G},
+                       \qquad s\ge0 .
+\end{equation}
+Here \(\tau_s\) is Euclidean time translation. Reflection \(\Theta\)
+reverses the order, takes adjoints, conjugates coefficients and applies
+the tensor reflection. Each Euclidean time index has a Wick factor \(i\).
+
+To compare different orders, use a small tilt of the Euclidean time
+direction towards a spatial unit vector \(e\). A chart is defined
+where the projections on this direction strictly order the events.
+Apply the rotation also to the polarizations. This chart agrees with
+the original one wherever both have the same order. Indeed between
+the two directions each intermediate projection is a positive
+combination of the endpoint projections. All gaps stay positive.
+Boost covariance at real rapidity therefore continues to the required
+imaginary rapidity by holomorphic uniqueness.
+
+For two independent spatial directions, realize the two prescribed
+orders simultaneously at time zero. The map sending a spatial point
+to its two projections is surjective, so one may assign distinct
+strictly ordered numbers independently. The resulting configuration
+is pairwise spacelike. Both tilted formulas are holomorphic on
+a complex neighborhood of this configuration, since the tilted gaps
+are strictly positive. To identify their restrictions to nearby
+real Minkowski points, first add small ordered imaginary times in
+each respective order. At real time zero the same-order comparison
+applies. Continuing the time variables locally while retaining this
+damping gives the tilted formula for small independent real time
+changes. The neighborhood for the tilted expression is fixed before
+the damping tends to zero.
+
+On that real open set the boundary values coincide. Indeed one may
+smear in small pairwise spacelike neighborhoods, remove the damping
+in the distributional boundary formula, then shrink the product tests.
+The tilted functions are continuous and locality identifies the
+smeared values by adjacent interchanges. Uniqueness on a totally
+real open set now identifies the analytic germs. Continue along
+straight segments in the convex intersection of the two strict
+chambers. For dependent directions insert a third small tilt
+independent of both, avoiding the finitely many ties.
+This gives one analytic germ at each collision-free Euclidean
+configuration, including ties in a chosen projection.
+
+For a reflected configuration with ties inside one half, approximate
+by strict configurations. The doubled kernels in the Gram norm are
+continuous there because the reflected halves remain disjoint.
+The approximating vectors are Cauchy and~\eqref{eq:gram} persists.
+These are the separated Euclidean sections obtained from Wightman
+data~\cite{sw,os}. No extension across a coincidence is used.
+
+\formal{\tw{Euclidean}{chart_same_order}, \tw{Boundary}{common_edge},
+\tw{Boundary}{real_germ}, \tw{Boundary}{propagate},
+\lean{MultiBoundary}{free_overlap}, \lean{MultiMatch}{charts_agree},
+\lean{MultiExamples}{different_ties}, \lean{MultiSpatial}{wordMiddle}.}
+
+\subsection{The sign and the boundary value}
+
+For a configuration \(P_0\) of distinct points denote its Schwinger
+value by \(S_0\). Let \(\chi\) be smooth and compact, constant near each
+event \(q_j\). Repeated Euclidean indices are summed. Define
+\[
+ \mathcal F(P_0,\chi)=
+  \int \partial_c\chi(y)\, S(P_0;T^E_{0c}(y))\,\dd^4 y.
+\]
+The integrand only needs separated values on the support of the
+gradient.
+
+\begin{lemma}[Local Ward identity]\label{lem:ward}
+With the above conventions,
+\[
+  \mathcal F(P_0,\chi)
+   =\sum_j \chi(q_j)\,\partial_{q_j^0}S_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+First take distinct times and isolate a single insertion \(B\) at the
+origin. Choose a spatial plateau \(b\) and a short time collar containing
+no other event. Let \(g(z)\) be the spatial integral against \(b\) of the
+Minkowski \(T_{00}\) insertion, with its complex time \(z\) measured from
+the event and the external points continued. The lower and upper halves
+use respectively the ordering just before and just after \(B\).
+The distributional commutator gives, for real unit-integral \(\alpha\)
+supported sufficiently near zero,
+\begin{equation}\label{eq:weakjump}
+ \lim_{\epsilon\downarrow0}\int\alpha(h)
+  \{g(h-i\epsilon)-g(h+i\epsilon)\}\,\dd h
+          =-\partial_{q_B^0} S_0 .
+\end{equation}
+
+Here is the test-function justification of the boundary step. With
+the other insertions smeared, the real translation of \(B\) can be
+moved onto their tests and the charge test. Hence the real equality
+can be evaluated at the origin after this smearing. The stress
+insertion splits an adjacent gap into two. Write \(p_L,p\) for the
+momenta on its two sides, using zero for a missing endpoint.
+The compact charge test gives rapid decay in \(p_L-p\). For one
+ordering the extra factor is \(e^{\epsilon(p_L^0-p^0)}\). External
+positive gaps absorb \(e^{\epsilon p_L^0}\) with room to spare. The
+inequality \(|p|\le |p-p_L|+|p_L|\) controls the remaining powers.
+The other ordering exchanges the adjacent roles. The estimates hold
+after each fixed number of derivatives on the thickened cones.
+Convergence on compact sets followed by the uniform tail estimates
+gives convergence in the Schwartz topology. This continues the real
+commutator to the external Euclidean positions and proves~\eqref{eq:weakjump},
+including the factor from \(\partial_\tau=i\partial_{x^0}\).
+
+By conservation, \(g'(z)\) is the integral of the spatial currents
+against \(-\partial_j b\). This rim avoids the event, so its two
+orderings are restrictions of the common germ above. In particular
+\(|g'|\le C\) locally on both half-rectangles. Replacing the jump at
+real offset \(h\) by the one at zero costs at most \(2C|h|\).
+Applying~\eqref{eq:weakjump} to nonnegative unit bumps on successively
+smaller intervals yields the ordinary jump at zero.
+
+Choose \(\chi_B(t,\xvec)=\theta(t)b(\xvec)\) with \(\theta=1\)
+near zero and compact in the collar. Since
+\(T^E_{00}=-T_{00}\) and \(T^E_{0j}=iT_{0j}\), the integrand of the
+negative flux after spatial integration is
+\(\theta'(t)g(it)+i\theta(t)g'(it)\) for \(t\ne0\). Integrating on
+both sides and taking the jump gives
+\(-\mathcal F(P_0,\chi_B)=-\partial_{q_B^0} S_0\).
+For the general cutoff subtract the sum of local cylinders weighted
+by the values of \(\chi\) at each event. The remainder vanishes near
+all events, so its flux is zero by separated conservation. Tied
+times follow by continuity of the compact flux and of the differential
+on the collision-free domain.
+\end{proof}
+
+\formal{\lean{ChargeEndpoint}{charge_rim}, \lean{WardJump}{charge_ordered},
+\lean{WardIntegral}{vertical_integral}, \lean{WardPoint}{ordered_ward},
+\lean{WardSeparated}{configuration_ward}.}
+
+\subsection{The low-energy word}
+
+Take \(F\) to be a nonempty word integrated against a real smooth
+compact test of its absolute positions in \(0<t_1<\cdots<t_n\).
+Center it by \(F^c=F-S(F)\,1\). For the left and right groups use
+\(\Theta F^c\) and \(F^c\), shifted by \(-s/2,+s/2\), respectively.
+Write \([\,\cdot\,]_s\) for an insertion in this pair, and put
+\(w=\psi_F-\ip{\Om}{\psi_F}\Om\). In particular
+\[
+ R_F(s)=\ip{w}{e^{-sH}w},\qquad
+ Q_F(s)=-R_F'(s)=\int_{(0,\infty)} E e^{-sE}\,\dd\mu_w(E),
+\]
+where \(\mu_w\) is the energy law. The derivative uses the bounded
+multiplier \(E e^{-sE}\) for \(s>0\). Centering is performed on each
+side separately, before inserting stress.
+
+A separator is a smooth compact \(\chi\) equal to one near the shifted
+positive support and zero near its reflection. For \(s>2\),
+Lemma~\ref{lem:ward}, integration in the two independent word tests,
+and translation invariance give
+\begin{equation}\label{eq:flux}
+       Q_F(s)=\kappa\Phi_F(s),\quad
+ \Phi_F(s)=\int \partial_c\chi(y)[T^E_{0c}(y)]_s\,\dd^4y,
+                        \qquad \kappa=-1 .
+\end{equation}
+The sum of positive time derivatives translates the entire positive
+group. A simultaneous translation turns this into the symmetric
+half-shifts. Uniform separation on the compact test supports justifies
+the integration. Equation~\eqref{eq:flux} is independent of the
+separator.
+
+If \(\hc\ne0\), put \(m=\inf\Spec\red\).
+For every \(b>m\) the projection on \((0,b)\) is nonzero. Otherwise
+zero could only occur there as an isolated eigenvalue on \(\hc\),
+excluded by (W5) and (W6). The vectors of the above words together
+with \(\Om\) are total. Indeed a vector annihilating the averages
+annihilates the point vectors by shrinking the tests. Analyticity in
+the successive positive gaps propagates this vanishing from any
+nonempty open patch to the whole tube and hence to the real
+distributional boundary. Cyclicity finishes the argument.
+Consequently some \(F\) satisfies
+\begin{equation}\label{eq:low}
+        Q_F(s)\ge c_b e^{-bs},\qquad
+        c_b=\int_{(0,b)} E\,\dd\mu_w(E)>0.
+\end{equation}
+No eigenvector at the spectral edge is needed. For the relation
+with quantization domains in Euclidean field theory,
+see~\cite{qd}.
+
+\formal{\lean{WardSuperpose}{profile_ward}, \lean{WardLabels}{signed_derivative},
+\lean{PC141Ward}{charge_exact}, \tw{Tubes}{sample_total},
+\lean{Total}{compact_gap}.}
+
+\lead{A weaker alternative}
+In the canonical realization one can instead assume, with one fixed
+\(\kappa\ne0\), the inequality
+\[
+      |\kappa\Phi_F(s)|\ge e^{-\epsilon s}Q_F(s)
+\]
+for every sampled word, every \(\epsilon>0\), arbitrarily large \(s\)
+and every separator at those \(s\). For each nonempty tuple it
+suffices to use a family of normalized nonnegative bumps shrinking
+to every point of an open patch of positive increments. The totality
+argument still applies. The times may depend on \(F,\epsilon\).
+This assumption replaces the charge for the gap proof only. We do
+not infer the real-time commutator from the sparse inequality.
+Unitary comparison transfers the resulting gap to every realization.
+
+\formal{\lean{MultiPosition}{EquationOne}, \lean{MultiEquation}{sparseEquation},
+\lean{PC141Ward}{Exact.sparse}, \lean{PC141Ward}{sparse_every_model},
+\lean{PC141Ward}{sparse_every_edge}.}
