@@ -42,6 +42,25 @@ With a nonzero vacuum complement (`Excited D`), [`exact_spectrum`](PC141Operator
 
 The implication is independent of the gauge group. The physical targets on the [Yang–Mills map](https://openrsi.foundation/openrsi-physics/yang-mills/) are YM-E5 and YM-E11. Identifying the fields in the continuum phase belongs to YM-D15. This work follows [Stage I](https://github.com/OpenRSI-Foundation/physics-commons/issues/5218), which already proved the continuation and truncation estimates from additional data. Here the Lean proof also constructs the required spectral and Euclidean inputs and derives the signed flux identity from a local energy charge. The [earlier sharp bound](https://github.com/OpenRSI-Foundation/physics-commons/issues/4925) and the relation to [phase transfer](https://github.com/OpenRSI-Foundation/physics-commons/issues/5096) are discussed in the paper.
 
+## Applications and subsequent developments
+
+The [TensorOS preprint](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/paper.pdf) and
+[Euclidean application](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/applications/PC141OS.lean#L57)
+give a route to this theorem from suitable Schwinger functions.
+
+1. [TensorOS](https://github.com/rgbeast/TensorOS) reconstructs the mixed
+   Wightman distributions from the Euclidean hierarchy.
+2. [TensorWightman](https://github.com/rgbeast/TensorWightman) gives
+   the [physical Hilbert space and field operators](https://github.com/rgbeast/TensorWightman/blob/29dc10e95a256338594ace80c7468d945cf5fea1/TensorWightman/TensorReconstruction.lean#L114).
+3. With a symmetric conserved stress tensor normalized by the local
+   charge law and a positive spin-two threshold $\delta$, the
+   physical gap is at least $\delta/2$.
+
+See the [combined verification](https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/verification/combined-checks.txt)
+and the [original spectral argument](https://github.com/rgbeast/ym-spin-two).
+Constructing this hierarchy and establishing these physical assumptions
+in a common continuum Yang–Mills phase remain open here.
+
 ## How much of the hierarchy is used?
 
 [`low_orders_iff`](PC141LowOrders.lean) reduces the stress and charge inputs to scalar residuals through order four. For compactly smeared fields it suffices to test the squared vacuum norm of each residual. The stress symmetry and conservation residuals are linear. The local Ward residual is quadratic. Local separation of the vacuum then gives the identities with arbitrary spectators. The allowed plateaus, normalization of the time smearing, neighborhoods and test quantifiers are retained in `ShortCharge`.
